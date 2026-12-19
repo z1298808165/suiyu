@@ -1,0 +1,134 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Read version and changelog
+        id: meta
+        shell: bash
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::发布标签必须为 vX.Y.Z 格式，当前为：$tag"
+            exit 1
+          fi
+          version="${tag#v}"
+          IFS=. read -r major minor patch <<< "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version_code=$((major * 10000 + minor * 100 + patch))" >> "$GITHUB_OUTPUT"
+          python3 tools/release_notes.py "$tag" > "$RUNNER_TEMP/release-notes.md"
+          cat "$RUNNER_TEMP/release-notes.md"
+
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager="$(find "$sdk" -maxdepth 4 -path '*/bin/sdkmanager' -type f | head -n 1)"
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::未在 $sdk 中找到 sdkmanager"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          if [ ! -w "$sdk" ]; then
+            sudo chown -R "$(id -u):$(id -g)" "$sdk"
+          fi
+          { yes || true; } | "$sdkmanager" --sdk_root="$sdk" --licenses > /dev/null 2>&1 || true
+          installed="$("$sdkmanager" --sdk_root="$sdk" --list_installed 2>/dev/null)"
+          for pkg in "platforms;android-37.2" "build-tools;37.0.0" "build-tools;36.0.0"; do
+            if printf '%s\n' "$installed" | grep -qF "$pkg"; then
+              echo "已安装：$pkg"
+            else
+              echo "安装：$pkg"
+              { yes || true; } | "$sdkmanager" --sdk_root="$sdk" --install "$pkg"
+            fi
+          done
+
+      - name: Decode release keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SUIYU_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::缺少仓库 Secret：SUIYU_KEYSTORE_BASE64"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "SUIYU_KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Run checks and build signed release
+        shell: bash
+        env:
+          SUIYU_KEYSTORE_PASSWORD: ${{ secrets.SUIYU_KEYSTORE_PASSWORD }}
+          SUIYU_KEY_ALIAS: ${{ secrets.SUIYU_KEY_ALIAS }}
+          SUIYU_KEY_PASSWORD: ${{ secrets.SUIYU_KEY_PASSWORD }}
+        run: |
+          ./gradlew --console=plain --no-daemon \
+            spotlessCheck \
+            :domain:testDebugUnitTest \
+            :storage:testDebugUnitTest \
+            :designsystem:testDebugUnitTest \
+            :app:testQaUnitTest \
+            :app:assembleRelease \
+            -Psuiyu.versionName="${{ steps.meta.outputs.version }}" \
+            -Psuiyu.versionCode="${{ steps.meta.outputs.version_code }}"
+
+      - name: Verify APK and prepare assets
+        shell: bash
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+        run: |
+          apk="app/build/outputs/apk/release/app-release.apk"
+          test -f "$apk"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$apk"
+          badging="$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging "$apk" | head -n 1)"
+          echo "$badging"
+          echo "$badging" | grep -q "name='com.suiyu'"
+          echo "$badging" | grep -q "versionCode='$VERSION_CODE'"
+          echo "$badging" | grep -q "versionName='$VERSION'"
+          mkdir -p dist
+          cp "$apk" "dist/suiyu-v$VERSION.apk"
+          (cd dist && sha256sum "suiyu-v$VERSION.apk" > SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          gh release create "v$VERSION" \
+            "dist/suiyu-v$VERSION.apk" \
+            "dist/SHA256SUMS.txt" \
+            --title "岁予 v$VERSION" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --verify-tag
+
+      - name: Remove temporary keystore
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/release.keystore"

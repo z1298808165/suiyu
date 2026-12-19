@@ -1,0 +1,16 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{kt,kts}]
+# ktfmt（Google 风格）生成的缩进是 2 空格，这里与格式化器保持一致，避免 IDE 与 Spotless 打架
+indent_size = 2
+
+[*.{json,toml,yml,yaml,md,html}]
+indent_size = 2

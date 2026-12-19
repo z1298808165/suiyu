@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 爱心纵向：与横向同步的一次呼吸，结束时回到 1.0 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:ordering="sequentially">
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:valueFrom="1.0"
+        android:valueTo="1.0"
+        android:valueType="floatType"
+        android:duration="475" />
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:valueFrom="1.0"
+        android:valueTo="1.055"
+        android:valueType="floatType"
+        android:duration="95"
+        android:interpolator="@interpolator/suiyu_splash_breath" />
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:valueFrom="1.055"
+        android:valueTo="1.0"
+        android:valueType="floatType"
+        android:duration="130"
+        android:interpolator="@interpolator/suiyu_splash_breath" />
+</set>

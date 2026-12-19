@@ -1,0 +1,29 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+miuix = "0.9.5-rc06"
+compose = "1.13.0"
+splashscreen = "1.0.1"
+spotless = "8.12.0"
+
+room = "2.8.5"
+
+[plugins]
+ksp = { id = "com.google.devtools.ksp", version = "2.3.16" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+application = { id = "com.android.application", version.ref = "agp" }
+library = { id = "com.android.library", version.ref = "agp" }
+compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+
+[libraries]
+activity = { module = "androidx.activity:activity-compose", version = "1.13.0" }
+androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreen" }
+foundation = { module = "androidx.compose.foundation:foundation", version.ref = "compose" }
+miuix-ui = { module = "top.yukonga.miuix.kmp:miuix-ui-android", version.ref = "miuix" }
+miuix-symbol = { module = "top.yukonga.miuix.kmp:miuix-icons-symbol-android", version.ref = "miuix" }
+miuix-preference = { module = "top.yukonga.miuix.kmp:miuix-preference-android", version.ref = "miuix" }
+miuix-glass = { module = "top.yukonga.miuix.kmp:miuix-glass-android", version.ref = "miuix" }
+miuix-blur = { module = "top.yukonga.miuix.kmp:miuix-blur-android", version.ref = "miuix" }
+miuix-nav = { module = "top.yukonga.miuix.kmp:miuix-nav-android", version.ref = "miuix" }
+junit = { module = "junit:junit", version = "4.13.2" }

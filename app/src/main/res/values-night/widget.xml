@@ -1,0 +1,8 @@
+<resources>
+    <color name="widget_text">#FFF8ECEA</color>
+    <color name="widget_hint">#FFD2B5B3</color>
+    <color name="widget_surface">#FF241A1C</color>
+    <color name="widget_surface_alt">#FF1B1315</color>
+    <color name="widget_bloom">#33F27F83</color>
+    <color name="widget_stroke">#33F27F83</color>
+</resources>

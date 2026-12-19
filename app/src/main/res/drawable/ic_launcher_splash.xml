@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动闪屏入场（约 1 秒）：日历线条描出 → 装订环淡入 → 爱心描出并呼吸一次 → 环绕轨迹扫过 → 星光淡入 -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_splash_vector">
+
+    <target
+        android:name="cal_left"
+        android:animation="@animator/suiyu_splash_cal_left" />
+    <target
+        android:name="cal_mid"
+        android:animation="@animator/suiyu_splash_cal_mid" />
+    <target
+        android:name="cal_right"
+        android:animation="@animator/suiyu_splash_cal_right" />
+    <target
+        android:name="cal_bottom"
+        android:animation="@animator/suiyu_splash_cal_bottom" />
+    <target
+        android:name="pill_left"
+        android:animation="@animator/suiyu_splash_pill_left" />
+    <target
+        android:name="pill_right"
+        android:animation="@animator/suiyu_splash_pill_right" />
+    <target
+        android:name="heart_path"
+        android:animation="@animator/suiyu_splash_heart_draw" />
+    <target
+        android:name="heart"
+        android:animation="@animator/suiyu_splash_heart_breath_x" />
+    <target
+        android:name="heart"
+        android:animation="@animator/suiyu_splash_heart_breath_y" />
+    <target
+        android:name="orbit_clear"
+        android:animation="@animator/suiyu_splash_orbit" />
+    <target
+        android:name="orbit"
+        android:animation="@animator/suiyu_splash_orbit" />
+    <target
+        android:name="sparkle"
+        android:animation="@animator/suiyu_splash_sparkle" />
+</animated-vector>

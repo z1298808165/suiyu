@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>岁予 · 纪念日应用产品与架构设计</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f5f5ef;color:#202e32;font:16px/1.84 system-ui,'Microsoft YaHei',sans-serif;overflow-wrap:anywhere}a{color:#176761;text-underline-offset:4px}aside{position:sticky;top:0;align-self:start;padding:36px 14px 32px;max-height:100vh;overflow:auto}aside b{display:block;letter-spacing:2px;margin:0 12px 22px;color:#155652}nav a{display:block;color:#495c60;padding:6px 12px;text-decoration:none;font-size:14px;border-radius:9px}nav a:hover,nav a:focus-visible{background:#dcece6;color:#0c4740}nav span{font:12px ui-monospace,monospace;color:#56817a;margin-right:12px}.layout{max-width:1260px;margin:auto;display:grid;grid-template-columns:218px minmax(0,1fr);gap:20px;padding:0 22px}main{min-width:0;padding:28px 0 72px}header,section{border-radius:20px;padding:clamp(20px,4vw,47px);margin-bottom:20px}header{background:radial-gradient(circle at 84% 21%,#ffebbf 0 5%,transparent 5.2%),radial-gradient(ellipse at 91% 113%,#396a6b 0 31%,transparent 31.2%),radial-gradient(ellipse at 66% 134%,#568379 0 39%,transparent 39.2%),linear-gradient(117deg,#13363c 15%,#255358 65%,#78968a);color:#fff;overflow:hidden}header p{max-width:70%;color:#e3f2ec;margin:0}header small{color:#cfe6de}h1,h2,h3{line-height:1.4;letter-spacing:-.025em}h1{font-size:clamp(30px,4vw,49px);margin:24px 0 14px;font-weight:650}h1 em{font-family:Georgia,serif;font-weight:400}h2{font-size:clamp(23px,3vw,29px);margin:8px 0 20px}h3{font-size:19px;margin:28px 0 8px}section{background:#fff;border:1px solid #e3e8e3}p{margin:10px 0}section p{text-indent:2em}section>:last-child{margin-bottom:0}.label,small{font:600 12px/1.65 ui-monospace,monospace;letter-spacing:.08em;color:#246e64}.intro{font-size:18px;color:#375a57}.note,.risk{padding:14px 18px;background:#ebf5f1;border-radius:10px;margin:18px 0}.risk{background:#fff3df;color:#724414}ul,ol{margin:8px 0;padding-left:24px}li{margin:6px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.72;margin:16px 0 22px;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid #e1e8e5;vertical-align:top}th{background:#edf3f0;color:#285651;font-weight:600}td:first-child{font-weight:600;width:21%}tr{break-inside:avoid}code,pre{font-family:Consolas,monospace;font-size:.92em}code{background:#edf2f3;border-radius:4px;padding:2px 4px}pre{background:#183339;color:#e3f1e9;border-radius:12px;padding:19px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.grid>div{background:#f5f6f2;padding:16px;border-radius:13px;font-size:15px}.grid b{display:block;color:#165b55;margin-bottom:4px}.number{font-size:34px;line-height:1.45;letter-spacing:-1px;font-weight:640;font-variant-numeric:tabular-nums}.swatch{height:62px;margin-bottom:12px;border-radius:9px}.dawn{background:radial-gradient(circle at 78% 45%,#fff4d8 0 5%,transparent 5.4%),linear-gradient(163deg,transparent 55%,#57938f 55.5% 67%,#24696c 67.5%),linear-gradient(20deg,#96c1bc,#ffe4be)}.petal{background:radial-gradient(ellipse at 12% 110%,#a26379 0 28%,transparent 29%),radial-gradient(ellipse at 80% 110%,#efb6aa 0 41%,transparent 42%),#ffe6d4}.night{background:radial-gradient(circle at 68% 60%,#e6b785 0 2%,transparent 2.6%),radial-gradient(ellipse at 75% 90%,transparent 38%,#96acc4 38.5% 39%,transparent 39.5%),linear-gradient(120deg,#142a47,#536781)}.paper{background:linear-gradient(30deg,#e4d7be 35%,transparent 35.5%),linear-gradient(150deg,#c0c9ac 48%,#f6ead2 48.5%)}.diagram{text-align:center;padding:18px 12px;background:#f6f8f6;border-radius:14px;margin:18px 0}.diagram .row{display:flex;gap:8px;justify-content:center}.row div{padding:12px 6px;flex:1;border-radius:10px;background:#dfece8;line-height:1.55;font-size:14px}.diagram .core{background:#1c5858;color:white;padding:18px 8px;border-radius:10px}.diagram .qa{background:#fff0d4;color:#694514}.arrow{font-size:13px;color:#49625c;padding:6px 0}.muted{color:#51696b;font-size:14px}footer{text-align:center;color:#61716d;font-size:13px}@media(max-width:930px){.layout{display:block;padding:0 12px}aside{position:static;max-height:none;padding:18px 2px 0}aside b{display:none}nav{display:flex;overflow-x:auto;gap:4px}nav a{white-space:nowrap;background:#e8ece7}main{padding-top:14px}}@media(max-width:590px){body{font-size:15px}.grid{grid-template-columns:1fr}header p{max-width:84%}header,section{padding:21px 16px}table{font-size:13px}td,th{padding:9px 5px}td:first-child{width:22%}.diagram .row{flex-wrap:wrap}.row div{min-width:45%}.number{font-size:29px}}@media print{body{background:white;color:#111;font-size:11pt}.layout{display:block;padding:0}aside,footer{display:none}main{padding:0}header,section{padding:12px 0;background:white;color:#111;border:0;margin:0}header p,header small{color:#222;max-width:none}h2,h3{break-after:avoid}section{break-before:page}.diagram,.grid>div,pre,.note,.risk{break-inside:avoid}*{print-color-adjust:exact}a{color:#124945}table{font-size:10pt}}
+</style></head><body><div class="layout"><aside><b>岁予 / 01</b><nav aria-label="设计目录">
+<a href="#scope"><span>01</span>产品与范围</a><a href="#flow"><span>02</span>界面与交互</a><a href="#art"><span>03</span>玻璃与原创背景</a><a href="#time"><span>04</span>日期与农历</a><a href="#architecture"><span>05</span>模块与依赖</a><a href="#store"><span>06</span>本地数据</a><a href="#widget"><span>07</span>桌面小部件</a><a href="#remind"><span>08</span>提醒与专注</a><a href="#backup"><span>09</span>备份与还原</a><a href="#api"><span>10</span>业务与 UI 接口</a><a href="#qa"><span>11</span>验收与发布</a><a href="#road"><span>12</span>实施顺序与依据</a></nav></aside>
+<main><header><small>ANDROID 15–17　 /　产品与技术设计　 /　2026.12.17</small><h1>纪念日 · <em>岁予</em></h1><p>岁月予你，温柔以待。把每一个值得纪念的日子，轻轻放在心上。</p><p style="margin-top:32px"><small>应用名 岁予　·　applicationId com.suiyu　·　评审稿 v0.1</small></p></header>
+<section id="scope"><div class="label">01　/　PRODUCT</div><h2>一条记录，回答两个问题</h2><p class="intro">同一条纪念日同时保留「已经走过多久」与「下一次还有多久」。用户切换主数字时，不用复制事件，也不会改动原始日期。</p>
+<div class="grid"><div><b>从 2021 年 3 月 1 日起</b><div class="number">已过 2,117 天</div>如果把相识当天记为第 1 天，则是第 2,118 天。第 2,200 天落在 2027 年 3 月 9 日。</div><div><b>下一次 · 2027 年 3 月 1 日</b><div class="number">还有 74 天</div>届时满 6 周年。若当前为 2026 年 12 月 17 日 14:54，距当天零点还剩 73 天 9 小时 6 分钟。</div></div>
+<p class="muted">以上以东八区 2026-12-17 14:54:00 为观察点。示例用于说明计数口径，界面只突出一个主数字。</p>
+<h3>从 11 张参考图到可验收功能</h3><table><thead><tr><th>材料</th><th>保留的能力与设计取舍</th><th>建议阶段</th></tr></thead><tbody>
+<tr><td>图 1 · 首页</td><td>置顶、紧凑与展开、标签组合、标题和备注搜索、手动排序、即将到来排序。年份、农历、距今、周岁或周年可以共存。头像不引入账号体系。</td><td>首版</td></tr>
+<tr><td>图 4–8 · 新建</td><td>倒计时、生日、纪念日、时间进度四个模板。统一编辑器支持正数、倒数、双向、重复、备注、提醒、背景、日期计算、保存后添加桌面组件。</td><td>首版</td></tr>
+<tr><td>图 10 · 小部件</td><td>独立配置多个实例，支持单事项、多事件、进度、自选图片、隐私模式及点击直达。小尺寸保证天数可读。</td><td>首版必交</td></tr>
+<tr><td>图 11 · 字体</td><td>数字预览覆盖 0–9、负号、分隔符及 5 位天数。首版系统数字与等宽数字，后续经许可扩充。通知与桌面独立标明可用性。</td><td>首版基础</td></tr>
+<tr><td>图 2、9 · 专注</td><td>番茄钟、项目计时、历史记录、累计时长、有效天数、今日时段、月度打卡和近 30 天图。可关联考试或目标，独立开关。</td><td>建议第二阶段</td></tr>
+<tr><td>图 3 · 设置</td><td>外观、组件库、通知、数据与备份、隐私和帮助。日历先考虑本地 ICS 文件导入与导出。锁屏优先标准通知。联网订阅与悬浮窗需另评隐私和权限。</td><td>首版设置，扩展另评</td></tr>
+<tr><td>新增需求</td><td>本地和 WebDAV 快照、周期及保留数、换机恢复、可重复执行的业务和 UI 测试。无产品账号、广告、会员、埋点或自建后台。</td><td>首版必交</td></tr></tbody></table>
+<p>建议优先增加三项贴合纪念日的功能。里程碑可以提前提醒第 100、520、1,000 天或自定义天数。月历能切换公农历并查看未来一年。桌面隐私模式只显示自定别名与天数，长按预览和系统通知也遵循对应隐私设置。</p></section>
+<section id="flow"><div class="label">02　/　EXPERIENCE</div><h2>以「今天」和「日历」组织信息</h2><p>小屏常驻两个目的地，底部玻璃导航旁放独立新建按钮。设置从顶栏进入。专注启用后才增加第三个目的地。宽屏改为侧栏、列表和详情，用户调整窗口后保留选中事件与编辑草稿。</p>
+<h3>今天</h3><p>顶部以系统大标题呈现日期和农历。首屏一张置顶事件主视觉，下面分「今天」「未来 30 天」「长期记录」。同一事件只出现一次。无置顶时优先今天，其次最近一次。余下行使用轻量色块和数字基线，避免图片反复抢占注意力。点主数字临时翻看另一个方向，长按菜单可设为默认。读屏提供相同操作按钮。</p>
+<p>默认按置顶、分组、下次日期、手动顺序、稳定 ID 排序。只正数且无下次的事项放长期记录。筛选支持任一标签或同时满足。归档不提醒，删除进回收站保留 30 天，撤销后重排提醒。空列表提供「记下第一个日子」与恢复备份，搜索为空只提供清空筛选。</p>
+<h3>新建和编辑</h3><ol><li>点击新建，底部面板给四个模板和上次使用的模板。生日默认年度重复，纪念日默认从起点正数并附下一周年，倒计时默认一次，时间进度需要两端。</li><li>标题与日期常显。日期面板切换公历或农历，闰月必须独立成项。默认在两种历法间保持同一个实际日期，保存时明确询问按哪种历法重复。显示下三次发生日及变通理由。</li><li>「日期计算器」提供从某天加减 N 天和相隔天数。确认前显示是否包含首日。生日可隐去年份，此时隐藏年龄，不生成虚构出生年。高级设置展开时选择提醒、时区、背景和显示单位。</li><li>保存后留在详情，可请求添加到桌面。桌面拒绝不回滚已保存事件。返回时未保存内容显示保留草稿或放弃，重复点保存只产生一条记录。外部照片失效可继续纯色保存。</li></ol>
+<h3>详情、日历与设置</h3><p>详情页提供完整日期来源、当前与下次、里程碑、下一次提醒时间和命中的组件，背景单独裁切预览。月视图下方用列表展示选中日，点日期一键带入创建。点某次重复记录时清楚区分「跳过本次」与「编辑整个系列」，跳过可撤回。备份页常显最后成功时间、下一计划窗口、目的地、历史及最近错误。</p>
+<div class="note"><b>交互验收</b>　从冷启动到保存常规事件只需打开新建、选模板、填标题、定日期、保存。新建不弹一串权限。大字模式主副信息纵向排列，最小触控区 48 dp，读屏一次读完「还有 74 天，届时满 6 周年」，不逐秒播报。</div></section>
+<section id="art"><div class="label">03　/　DESIGN SYSTEM</div><h2>柔光玻璃承载操作，数字保留实底</h2>
+<p>按照 MIUIX Compose 中的 HyperOS 4 风格组件设计。让滚动中的内容只在顶栏、浮动导航、创建面板下方透出。首页保留一处图形焦点，列表不逐行采样，图片上的日期使用固定对比度遮罩。整页留白 20 dp，组间距 24 dp，数字采用等宽字形，正文跟随系统字号和主题。</p>
+<div class="risk"><b>版本结论 · 2026-12-17</b>　核对上游标签树，v0.9.4 没有独立 miuix-glass 模块。v0.9.5-rc06 有该模块，Maven Central 的 POM 可访问，仍按 RC 候选版管理。此处采用 MIUIX 的玻璃实现，不能据此承诺接入小米系统私有渲染管线。尚未做 Android 构建和设备验收。</div>
+<table><thead><tr><th>接入点</th><th>工程决策</th></tr></thead><tbody><tr><td>依赖隔离</td><td>仅设计系统依赖 <code>top.yukonga.miuix.kmp</code> 下同版本的 miuix-ui、miuix-preference、miuix-glass 和按需图标。顶栏、导航、底部面板对应已核对的 GlassTopAppBar、GlassNavigationBar、GlassBottomSheet。业务页面不接收 Backdrop 参数。</td></tr><tr><td>绘制层次</td><td>内容层提供页面级背景采样，控件层消费。弹层避免采集自身，滚动列表不嵌套实时模糊。主题、深浅色、强调色、圆角、动效、字号从统一令牌读取。表单、确认操作与错误面板优先实底。</td></tr><tr><td>降级</td><td>设置提供自动、柔光、简洁三档。自动档在省电、减少透明度偏好或渲染不可用时用 MIUIX 实色同构控件。保持位置、焦点、返回手势和测试标识。拒绝隐藏 API、Root 或厂商白名单依赖。降级不代替完整玻璃的真机验收。</td></tr><tr><td>机型与窗口</td><td>API 35–37 均测试边到边、手势区、键盘、预测返回。建议宽度小于 600 dp 用单栏，600–839 dp 侧栏，840 dp 起双栏。折叠铰链处留空，键盘可完成创建，夜间和 200% 字号无截断。</td></tr></tbody></table>
+<h3 id="dynamic-color">默认品牌主题色、动态取色与按钮可读性 · 首版必需</h3>
+<p>默认关闭动态取色，应用固定使用品牌主题色：主色暖珊瑚粉 #F27F83，辅助色奶油白 #FFF9F5（浅色页面、卡片与流彩背景）；珊瑚粉上的主按钮与 FAB 使用深暖墨色以保证 4.5:1 以上。用户仍可在「主题与外观」中手动开启动态取色，此时主题色可选岁予、湖青、海蓝、丁香、玫瑰、日落、松绿或跟随 Android 系统，明暗模式独立选择跟随系统、浅色或深色。根据 <a href="https://compose-miuix-ui.github.io/miuix/zh_CN/guide/theme">MIUIX 主题指南</a>，动态模式采用 ThemeController，keyColor 取所选强调色，选「跟随系统」时取系统强调色，分别映射至 <code>ColorSchemeMode.MonetSystem</code>、<code>MonetLight</code>、<code>MonetDark</code>。在应用根部统一提供 MiuixTheme。切换时保留导航位置与编辑草稿，备份只保存偏好，换机后按新设备重新取色。</p>
+<p>「＋」、组合与尺寸选项、确认按钮、日历选中日及底部导航使用同一套配色规则。浅色环境用浅色容器和深色内容，深色环境用深色容器和亮色内容。图标和文字保持不透明，选中项增加勾选标记或轮廓。玻璃仅用于外层。以最终合成底色检验，按钮文字及关键图标目标至少 4.5:1，控件边界与相邻表面需要承担识别作用时至少 3:1。对比不足先改用高对比前景，再改用不透明容器。</p>
+<p>系统主题变化后同步更新导航、按钮、开关、选中项和进度。桌面组件默认跟随系统，在组件刷新时重取颜色，应用收到主题变化时请求刷新已绑定实例。插画和用户照片保留原色。验收覆盖浅色、深色、低饱和与高亮系统色、应用前后台切换及冷启动。重点检查按钮常态、按下和选中状态，切换主题后不开新页面也能看到新配色。</p>
+<h3>原创美术方向 · 4 组 × 3 张</h3><p>背景图库的题材方向参考了日历、渐变、波浪、图片、进度及列表等常见预览样式。以下色稿由几何形状和色彩构成，仅说明美术方向；正式插画均为本项目原创绘制，不描摹或重绘任何第三方原图。</p>
+<div class="grid"><div><div class="swatch dawn"></div><b>潮汐 · 纪念日</b>初晴、渡口、远帆。低地平线与小面积暖光，留出上方双行文字区。</div><div><div class="swatch petal"></div><b>花信 · 生日</b>山茶、木棉、白桃。纸片花瓣靠边，中心留给年龄与祝福。</div><div><div class="swatch night"></div><b>星轨 · 倒计时</b>月相、轨迹、深空。用细轨道表达相遇和距离，避开数字基线。</div><div><div class="swatch paper"></div><b>页间 · 时间进度</b>书签、风页、折线。克制的纸面色和斜切块，保留独立进度轨道。</div></div>
+<p>每张保存原创图层源文件、授权记录、稳定资源 ID、焦点坐标、文字安全区和推荐明暗色。以 2400 × 2400 母稿试作，另行构图校正 1:1、2:1、4:1 和 1:2 裁切，按实际尺寸解码。12 张内置交付预算建议总计不超过 6 MiB。用户图片用系统照片选择器导入，复制到私有存储，标准化方向，清除定位元数据，分离缩略图与备份原件。小字目标对比度至少 4.5:1，大字至少 3:1。</p></section>
+<section id="time"><div class="label">04　/　CALENDAR ENGINE</div><h2>保存日期原意，按需计算每次发生日</h2><p>所有界面、桌面、提醒、分享与测试共同调用纯 Kotlin 日期引擎。输入为事件、观察时刻、设备时区和历法版本，输出原始日期、当次与下次发生日、两个方向的天数、周年标签、时间进度、调整原因及下次失效时刻。</p>
+<pre>EventSpec = 模板 + 起点或目标 + 可选终点 + 重复规则 + 计数偏好
+DateSpec  = 公历(年可选, 月, 日) | 农历(年可选, 月, 是否闰月, 日)
+TimeSpec  = 全天 | 当地时刻(时, 分, 秒)
+ZoneRule  = 随设备 | 固定 IANA 时区
+Counter   = 已过天数 | 第几天 | 剩余自然日 | 剩余时长 | 双向
+OccurrenceKey = 事件 ID + 规则版本 + 原始周期位置</pre>
+<p>公历全天默认随设备本地日期，农历默认按中国标准时间的历日定义并固定 Asia/Shanghai，允许显式改为所在地过节。历法换算与设备显示时区分离。公农历映射用同一版离线历表，转换后再在所选时区解释当天时刻。时间点同时保留原始当地时间和时区策略。全天日期不存成 UTC 零点。</p>
+<h3>日期算法与缺日策略</h3><table><thead><tr><th>场景</th><th>建议默认规则，编辑器可预览</th></tr></thead><tbody>
+<tr><td>自然日</td><td>将观察时刻换成事件时区的 LocalDate。已过天数等于今天减起点，第几天再加 1。剩余等于目标日减今天。未开始显示「还有」，当天显示「就是今天」。一次性到期后默认转为已过，可选停在完成或归档。</td></tr>
+<tr><td>精确时间</td><td>两个 Instant 求 Duration，按整 24 小时加时分秒分解。只在前台可见且开启秒数时刷新。全天重复事项在整天内显示本次，次日才切换。指定时刻的重复事项过点后主倒计时指向下次，详情保留本次已到达提示。</td></tr>
+<tr><td>周期规则</td><td>一次、每 N 日、每 N 周指定星期、每 N 公历月、公历年、农历年。每轮从原锚点计算，1 月 31 日截到 2 月末后，3 月仍回 31 日。允许截至日期及跳过本次。农历月重复留作扩展，明确区分闰月是否算一轮后再加入。</td></tr>
+<tr><td>闰月与三十</td><td>普通月生日只取普通月。闰月生日优先同名闰月，无闰月则回普通同月，可选仅闰月才过。三十遇小月取廿九或跳过。除夕使用「农历年末」规则，不能固化腊月三十。每次调整均保留原始输入并标注原因。</td></tr>
+<tr><td>2 月 29 日</td><td>平年默认 2 月 28 日，另可选 3 月 1 日或跳过。周岁按出生公历周年计算，农历生日单独标明本次庆祝日与当天实际周岁。农历纪念日显示农历周年序号。未知出生年份只提示生日，不能做正数或年龄推断。</td></tr>
+<tr><td>进度与时区</td><td>全天区间包含选定结束日，内部用结束日次日作开区间，按完整自然日推进。精确区间按瞬时差值计算，结果限制在 0–100%。终点必须晚于起点。夏令时空档移至下一有效时刻，重叠取较早偏移，只提醒一次。</td></tr></tbody></table>
+<p><b>离线历法路线</b>　目标覆盖公历 1901-01-01 至 2100-12-31 内可验证的双向映射。工程阶段先审查可再分发的数据许可和生成工具，用版本化月首表记录公历 epochDay、农历年、月、闰标记、月长，以二分查找做反查。用中国香港天文台公开对照表独立核验，未经许可不直接打包原表。首尾不完整月份限制可选日期，超过支持范围提示「超出历表」，不得推测、死循环或默默改成公历。历表升级比较未来提醒差异并重建缓存。</p>
+<h3>首批可复查的日期样例</h3><table><thead><tr><th>输入</th><th>应得结果</th></tr></thead><tbody><tr><td>2025-07-25</td><td>农历闰六月初一。反向转换必须带回闰标记。不能同普通六月合并。</td></tr><tr><td>2026-09-25</td><td>农历八月十五。切到农历每年重复后，下一次依据八月十五计算。</td></tr><tr><td>2026-12-17</td><td>距 2027-02-06 正月初一 51 个自然日，距 2027-04-03 农历二月廿七 107 个自然日。14:54 至后者零点还剩 106 天 9 小时 6 分钟。</td></tr><tr><td>2026-12-17 至 19 日</td><td>全天共 3 天。18 日开始已过 1/3，20 日零点完成。若结束时刻明确为 19 日零点则共 2 天，18 日零点进度 50%。</td></tr></tbody></table><p class="muted">样例用本机 .NET 中国农历与日期运算核算，正式历法实现仍需独立对照、全范围往返和边界回归。</p></section>
+<section id="architecture"><div class="label">05　/　ARCHITECTURE</div><h2>单进程、多模块，共用同一套业务规则</h2><p>选择原生 Kotlin、Jetpack Compose、MIUIX、协程与 Flow、Room、Hilt、Jetpack Navigation 和 WorkManager。设定 minSdk 35、compileSdk 37、targetSdk 37。只交付一个应用，进程内直接调用类型化接口。测试通过独立入口复用这些接口，日常使用无需本地服务器。</p>
+<div class="diagram" role="img" aria-label="各入口调用应用用例，应用通过接口使用日期引擎和数据端口，由平台实现端口。测试驱动仅在测试包中存在。"><div class="row"><div>Compose 页面<br>ViewModel</div><div>桌面组件<br>通知操作</div><div>系统广播<br>后台工作</div><div class="qa">仅测试构建<br>调试驱动</div></div><div class="arrow">↓　执行命令、发起查询　　↑　返回状态与结果</div><div class="core"><b>应用用例</b>　保存事件 · 读取今天 · 计算提醒 · 导出及恢复</div><div class="arrow">↓　调用纯函数或已声明的接口</div><div class="row"><div>纯 Kotlin 领域模型<br>历法、重复、计数</div><div>存储接口<br>事件、媒体、快照</div><div>平台接口<br>时间、调度、备份目的地</div></div><div class="arrow">↑　实现接口并由应用入口装配</div><div class="row"><div>Room / 私有文件</div><div>AlarmManager / WorkManager</div><div>SAF / WebDAV / Keystore</div></div></div>
+<p class="muted">图示为运行时关系。编译依赖始终由实现指向契约。桌面和系统工作只读应用投影，不创建页面 ViewModel。测试 UI 驱动实际点击页面，业务驱动可以单独调用用例。</p>
+<h3>建议的 Gradle 边界</h3><table><thead><tr><th>模块</th><th>职责与允许依赖</th></tr></thead><tbody>
+<tr><td>:app</td><td>Manifest、单 Activity、类型化导航、深链检查、Hilt 装配和启动恢复。只传 ID，不在路由中传生日、备注或照片路径。</td></tr>
+<tr><td>:domain</td><td>纯 JVM。值对象、历表、时区和计数器，输入相同则输出相同。不依赖 Android、Room、网络和 DI 框架。</td></tr>
+<tr><td>:application</td><td>依赖 domain。按事件、提醒、备份、组件分包定义命令、查询、只读投影与端口。稳定的只读输出可以被多个入口复用。事务边界由业务用例声明。</td></tr>
+<tr><td>:data:local</td><td>实现事件仓库、快照读写和媒体库，封装 Room 实体、映射与索引。不能向页面返回 DAO 或 Cursor。</td></tr>
+<tr><td>:data:backup</td><td>封装跨版本格式、流式加密、SAF 和 HTTPS WebDAV 适配。只接受快照流，禁止直接打开数据库；网络客户端限制在本模块。</td></tr>
+<tr><td>:platform:jobs</td><td>时间变化、闹钟、Worker、通知、权限能力查询。接收器仅校验及转交，调度策略通过应用层测试。</td></tr>
+<tr><td>:designsystem</td><td>承接 MIUIX 版本差异、玻璃和实色样式、数字排版、读屏语义与交互容器。领域模块完全不依赖 UI。</td></tr>
+<tr><td>:feature:events</td><td>首页、月历、详情、编辑器和日期计算器按包隔离，依赖 application 与 designsystem。共享编辑草稿和日期选择器，不拆四套表单。</td></tr>
+<tr><td>:feature:settings</td><td>主题、隐私、备份策略、测试连接与还原预览。系统文件选择和授权通过 Activity Result 返回。</td></tr>
+<tr><td>:widget</td><td>AppWidgetProvider、配置页、RemoteViews 布局与宿主回调。只在应用内配置页使用 MIUIX。通过应用契约取得 WidgetSnapshot。</td></tr>
+<tr><td>测试与扩展</td><td>:testing:fixtures 提供固定时钟、样本、故障适配器。:qa:bridge 只随 qa 变体打包。androidTest 负责控件和系统交互，:benchmark 独立压测。专注上线时再增加 :feature:focus。</td></tr></tbody></table>
+<p>以上是目标边界。工程初期按可运行的功能链逐个建立模块，尚无第二种实现的普通格式化函数不建接口。实行 feature 间禁止互相依赖、构建脚本统一约定、Version Catalog 固定版本、依赖锁和校验。CI 检查模块依赖图与传递依赖，禁止动态版本。MIUIX 更新单独验证 Kotlin、Compose、AGP 兼容和 R8 产物。</p>
+<h3>状态与写入路径</h3><p>页面用不可变 UiState、UiAction 和一次性导航结果。ViewModel 在生命周期内收集 Flow，列表按事件 ID 保持稳定。重要结果持久化为可确认状态，避免旋转后漏掉恢复结果。SavedStateHandle 只存轻量键和草稿 ID，未保存长文本进临时私有草稿，不能进入正式备份。</p>
+<pre>保存 → 校验日期和版本 → 单事务写入事件、提醒规则与待处理任务
+    → Room Flow 驱动首页和详情重新读取
+    → 提交后唤醒任务处理器 → 重排通知 → 更新受影响的桌面实例
+    → 系统调用失败时留下待办，重入时按最新修订号收敛</pre>
+<p>同一次修改只投递一次业务结果。进程在提交和唤醒之间退出时，启动、下次系统调度、组件更新或恢复入口重放未完成任务。写入仅锁住短事务，网络和图片编解码不占用锁。失败页面区分「保存失败」与「已保存，桌面待刷新」。</p></section>
+<section id="store"><div class="label">06　/　PERSISTENCE</div><h2>谁保存事实，谁负责重建</h2><p>Room 是业务数据的唯一真源。需随备份携带的偏好放在同一数据库中。仅设备相关的轻量选项用 DataStore，敏感连接信息单独加密保管。禁止将「今天还有几天」写入事件主记录。</p>
+<table><thead><tr><th>表或文件</th><th>关键字段与约束</th><th>还原策略</th></tr></thead><tbody>
+<tr><td>event</td><td>UUID、类型、标题、备注、状态、计数模式、排序键、置顶、revision、删除及修改时间。更新带 expectedRevision，冲突返回新版本。</td><td>保留业务 ID、版本和归档状态</td></tr>
+<tr><td>event_anchor</td><td>联合键 eventId + role。角色为起点、目标或终点。历法、可空年份、月日、闰标记、当地时刻、时区策略。类型校验禁止缺失必需端点。</td><td>按原历法重新解析</td></tr>
+<tr><td>recurrence / exception</td><td>事件一对一规则、频率、间隔、星期集合、截止日、月末与闰月策略、规则版本。跳过记录以周期位置唯一，改规则前预览失效例外。</td><td>恢复规则与例外，不恢复缓存</td></tr>
+<tr><td>tag / event_tag</td><td>标签名标准化后去重，关联联合主键，建立 tagId 反向索引。删除标签不删除事件。</td><td>同时恢复关联</td></tr>
+<tr><td>style / media</td><td>内置 ID 或用户图摘要、裁切焦点、遮罩、数字样式。图片内容寻址、不可变，按摘要去重。导入先写临时文件，校验后登记。</td><td>用户图随包，内置只传 ID，缺失给替代说明</td></tr>
+<tr><td>reminder_rule / delivery</td><td>提前天数、当地时刻或相对分钟。投递记录按事件、规则 ID、周期及触发点去重。已领取任务携带租约，超期可接管。</td><td>恢复规则，重新计划未来提醒</td></tr>
+<tr><td>widget_preset / binding</td><td>样式预设和筛选条件可迁移。设备绑定以 appWidgetId 为主键，含预设 ID、尺寸、上次渲染版本。隐私模式独立配置。</td><td>只恢复预设，本机重新匹配</td></tr>
+<tr><td>projection / outbox</td><td>按下次发生日建索引，缓存键含规则版本、历表版本、时区与观察日期。待处理任务按数据代次、对象、作用类型合并。</td><td>全部重建</td></tr>
+<tr><td>backup_job / restore_journal</td><td>目的地引用、快照 ID、进度、已验证摘要、状态码、变更前后数据代次。失败信息不含完整网址、标题或密码。</td><td>只属于当前设备</td></tr>
+<tr><td>focus_session</td><td>二期独立记录项目、起止时间、有效时长、结束状态和原统计时区。与纪念日弱关联。</td><td>格式版本升级后支持</td></tr></tbody></table>
+<p>列表默认查活动状态、置顶和排序键组合索引。搜索先做规范化的本地标题、标签及备注匹配，通过万条数据基准后再决定中文分词索引。月历只展开可见月份的发生日。按事件 ID、日期范围批量查询，禁止为每行单独订阅数据库。</p>
+<div class="note"><b>格式与隐私</b>　每个发布版保留 Room schema；数据结构或备份格式变更时提升版本编号。无法解析的数据保留原始文件并给出提示，不静默丢弃。禁用破坏性重建。显式配置 Android 系统备份和数据提取排除规则，核验系统云备份行为，敏感配置置于 noBackupFilesDir。默认离线，用户启用 WebDAV 后才允许向其目的地传输。</div></section>
+<section id="widget"><div class="label">07　/　APP WIDGETS</div><h2>桌面是独立入口，共享日期结果</h2><p>首版选原生 AppWidgetProvider + RemoteViews。Glance 也基于 RemoteViews，适合声明式布局，但此处希望直接控制布局资源、图片内存、跨尺寸快照与失败回退。小部件用同色系的预渲染背景和系统文本，不能保证对桌面壁纸做实时柔光采样。</p>
+<table><thead><tr><th>目标格数</th><th>优先信息</th><th>收窄规则</th></tr></thead><tbody><tr><td>1×1</td><td>一个主数字、方向与短标题</td><td>长标题改别名，保留完整语义</td></tr><tr><td>1×2 / 2×1</td><td>竖向进度或横向日期条、标题、天数</td><td>先去日期，再去装饰</td></tr><tr><td>2×2</td><td>图景单事件、生日、里程碑或圆弧进度</td><td>高对比色底，数字保留单位</td></tr><tr><td>4×1 / 4×2</td><td>单事件双方向或未来三件事</td><td>隐藏次要项，保留下次日期</td></tr><tr><td>4×3</td><td>按标签聚合，最多五行，点行进入详情</td><td>按可用高度减少行数</td></tr></tbody></table>
+<h3>配置与生命周期</h3><ol><li>系统组件选择器和应用内固定请求均进入配置页。按宿主回报的 dp 尺寸选择模板，格数是设计目标。若宿主不支持固定请求，则给出手动路径，不把请求发出当成添加成功。</li><li>选择具体事项、最近一项或标签列表，设置主数字、背景、透明度、隐私别名。取消不落绑定，确认后持久化并立即首次更新。各实例的 PendingIntent 用独立身份，点击时重新校验事件存在、未删除与当前数据代次。</li><li>新增、编辑、删除、撤销、换图、调尺寸、时区变更、系统时间调整、重启解锁、跨日和恢复成功触发按需更新。接收器不解码大图，重复刷新合并，较早发起的渲染完成后不能覆盖较新的结果。</li><li>删除固定事件后显示「重新选择」，聚合组件自动换下一项。移除组件清理绑定，删除最后一个组件时取消仅用于桌面的任务。系统恢复收到新旧 ID 对时映射，手动换机恢复需要在桌面再次添加。</li></ol>
+<div class="risk"><b>两条平台约束</b>　updatePeriodMillis 不支持低于 30 分钟的周期。本设计设为 0，按下个有效边界安排一次非精确唤醒，并在交互和系统回调时校正。休眠后可能迟到，进度显示数据时间，不承诺后台逐秒或零点必达。Android 17 且 target 37 时各尺寸、方向合计的位图超过上限会拒绝更新。按解码后的 allocationByteCount 预算，同图复用，先采样再构建 RemoteViews，超限立即退到无图文本布局并记录诊断。</div>
+<p>预算示例按 1080 × 2400 显示配置，系统公式 6 × 宽 × 高约为 14.83 MiB。建议项目将单次更新的位图合计控制在 min(2 MiB，系统估算上限的 25%)。三份 600 × 300 的 ARGB_8888 独立位图已约 2.06 MiB，需要压低像素或复用。验收分别记录「提交给系统」和「桌面实际显示」两种结果。</p></section>
+<section id="remind"><div class="label">08　/　SCHEDULING</div><h2>提醒、跨日刷新与专注计时各有时钟</h2><table><thead><tr><th>用途</th><th>调度设计</th></tr></thead><tbody>
+<tr><td>普通提醒</td><td>可设当天 09:00、提前 1/3/7 天或自定义。按自然日倒推后设置当地时间，相对分钟按瞬时时间计算。先算各规则下次触发点，再安排最近一批一次性 AlarmManager 任务。触发后重算下一批，避免按固定毫秒重复。</td></tr>
+<tr><td>准点提醒</td><td>用户主动选择才解释特殊访问。检查 canScheduleExactAlarms 和通知渠道，未授权或权限被撤销后使用非精确计划并显示状态。调用时再次处理权限竞态。普通纪念日不默认申请 USE_EXACT_ALARM。</td></tr>
+<tr><td>系统变化</td><td>首次配置提醒时申请 POST_NOTIFICATIONS。拒绝不阻止保存。重启、时间或时区变化、授权变化和回到前台时对账。系统强停后需用户重新启动才能恢复安排。漏发建议仅当天合并补一条，跨天及还原不补历史通知。</td></tr>
+<tr><td>前台秒数</td><td>单一可见页面共享时钟，按下一秒边界对齐，按当前时刻重新计算。只有数字子树刷新。页面不可见时取消，日期卡只订阅下一次变化。</td></tr>
+<tr><td>专注二期</td><td>准备、进行、暂停、完成、放弃互斥。活动时长依赖 elapsedRealtime，保存起止墙钟与已累计时长。进程重建恢复，跨重启无法确认时让用户核对。跨午夜按原统计时区分段，累计打卡天数按日期去重，连续天数另计。通知采用系统计时展示。</td></tr></tbody></table>
+<p>通知投递采用稳定通知 ID、规则版本和投递键。闹钟触发时重读数据，跳过过期版本、已归档或已处理事件。系统投递与本地事务无法强制原子完成，崩溃重试更新同一条通知并限制重复声音。任务执行成功、系统允许通知、用户实际看到通知分别记录证据。</p></section>
+<section id="backup"><div class="label">09　/　BACKUP &amp; RESTORE</div><h2>备份可带走，恢复可回退</h2><p>本机数据始终可以单独使用。WebDAV 是用户主动配置的备份目的地，关闭后停止计划任务，已上传内容保留。首版支持手动恢复，禁止双向自动合并。新设备必须先查看已有历史，再决定是否启用自动备份。</p>
+<h3>策略与成本</h3><table><thead><tr><th>设置</th><th>建议默认值与行为</th></tr></thead><tbody>
+<tr><td>本地文件</td><td>系统文件选择器导出单个备份，可从文件打开并预检。周期备份另选可持久授权的目录，预先检查读取、创建、删除能力。授权失效时保留数据并提示重新选择。云盘类文档提供器可能自行上传，选择前提示。</td></tr>
+<tr><td>WebDAV</td><td>输入 HTTPS 地址、目录、用户名与应用专用密码。测试登录、列目录、写入及读回测试对象、清理本次对象。探测 MOVE、条件请求等能力。连接只读时保留还原入口并禁用自动写入。</td></tr>
+<tr><td>周期</td><td>默认关闭。可手动、每天、每周指定日、每月指定日、每 N 天。建议启用后默认每天 02:00 起、允许非计费网络、可选充电条件。月末不存在的日期按当月末日。到点按当地日历生成下一次唯一工作，错过多次仅补最新一次。时间变动重新排程。</td></tr>
+<tr><td>保留方式</td><td>覆盖等价于最近 1 份已验证快照，或保留最近 X 份，建议 X=7，可设 1–100。手动另存与锁定副本不参加自动清理。改变 X 时预告将影响的备份数量，经确认并有成功新副本后执行。</td></tr>
+<tr><td>空间</td><td>假定每包 20 MiB，7 份常态约 140 MiB，先写后删至少需 160 MiB，提供器复制可能更高。每天一份且每次完整读回，30 天约传输 1,200 MiB。内容未变时跳过上传，分别展示上次检查与上次成功快照时间。</td></tr></tbody></table>
+<h3>可携带的文件格式</h3><p>建议使用版本化 <code>.suiyu</code> 容器。外头仅存魔数、格式版本、加密套件和必要的密钥派生参数。受保护内容包含清单、结构化 JSON、媒体和每项的长度及 SHA-256。清单标明快照 ID、生成时间、数据版本、历表版本和记录数。包含活动和归档事件、标签、提醒、可携带设置、组件预设与用户图片。回收站默认不含，导出和还原前显示排除项。排除绝对路径、设备授权、WebDAV 凭据、实体组件 ID、运行日志和缓存。</p>
+<p>本地默认加密，明确提醒后可选明文。建议 WebDAV 强制加密。采用成熟、可移植的流式认证加密实现，候选为随机数据密钥加流式 AEAD，口令使用带随机盐的 Argon2id 派生包装密钥。跨设备恢复只需要备份与口令。自动备份所需本机密钥再由 Android Keystore 保护。不得把源手机 Keystore 密钥作为唯一解密手段。首次设口令要求验证，提示遗失无法找回；更换口令后，已有快照仍需原口令解密。实现前验证库许可、参数上限、内存消耗和跨版本样本。</p>
+<h3>一次成功上传的判定</h3><ol><li>调度器以目的地与计划窗口去重，手动与自动互斥。短读事务固定业务修订和媒体引用，媒体在导出完成前免于回收。流式生成临时包，在本地校验。打包时允许用户继续编辑，变更留到下一次。</li><li>按应用、备份集和设备分区。每次写入唯一名称，先 PUT 临时对象。支持 MOVE 时无覆盖移动到最终名称。不支持时直接写唯一新对象，始终在最终位置读回并验证摘要。仅文件大小或 ETag 相等不足以认定内容一致。</li><li>最终对象验证成功后写入独立完成标记并读回，包含序号、对象 ID 和摘要，远端标记需认证。历史列表只展示完整快照，提供手动检查孤立包的入口。断网重试复用作业 ID，先确认此前是否已完成。</li><li>仅在已验证、可列举且确认属于本设备备份集时按提交序号保留 X 份。清理前检查最新快照仍可用，遇到并发冲突、缺权限、异常路径或未知归属时停止清理，不碰其他目录。清理失败独立显示「备份成功，旧版本待清理」。</li></ol>
+<p>使用 WorkManager 的唯一任务与网络约束。运行后按计划计算下一窗口，避免用完成时间累加造成漂移。瞬时故障采用有限退避，401/403 停止等待更新凭据，存储不足不删除唯一健康快照。校验证书和主机名，拒绝降级和跨站携带凭据的跳转。Android 17、target 37 访问局域网 NAS 时按需解释并申请 ACCESS_LOCAL_NETWORK，拒绝后保持本地导出可用。后台任务无权自行弹授权框。</p>
+<h3>还原状态和崩溃恢复</h3><pre>选择文件 → 解密与预检 → 展示差异 → 用户确认 → 准备安全副本
+   → 暂停写入 → 事务切换 → 重建衍生状态 → 健康检查 → 完成</pre>
+<p>预检限制解压大小、条目数和资源占用，拒绝目录穿越、重复 ID、损坏图片、缺失引用和未知新格式。展示本机与备份的事件、图片、提醒数量和将被替换的内容。首版建议仅整体替换，合并模式留待解决同 ID 冲突、删除记录和规则版本后再做。</p>
+<p>确认绑定包摘要、当前数据版本与有效期。期间数据变化则重新预检。暂停自动备份与编辑，频繁变更的操作必须重读数据代次。先保存可回退的本机快照，空间不足就中止。新媒体按摘要先入库到不可变文件区，原有文件保留。一个 Room 事务替换业务表并写入新代次、恢复日志和重建任务，不覆盖设备凭据。提交前被杀继续使用原有数据，提交后重启按日志重建索引、提醒和桌面。数据校验失败时从安全副本回退，通知权限不足只提示补授权。提供 24 小时撤回，原有媒体在窗口结束后才可回收。新机不自动上传，防止覆盖原有历史。</p></section>
+<section id="api"><div class="label">10　/　TESTABILITY</div><h2>接口能调业务，也能操作真实界面</h2><p class="intro">把「业务算得对」「页面显示得对」「系统桌面更新了」拆成三个独立断言。每项功能登记可执行的命令、可观察结果和至少一条用户路径。</p>
+<div class="grid"><div><b>业务接口</b>直接走正式用例，适合构造数据、模拟跨日、验证规则与故障处理。不会把直接调用保存当作用户点过保存。</div><div><b>UI 接口</b>测试运行器通过 Compose 语义节点执行点击、输入、滚动和返回。跨到系统权限、桌面和文件选择器后用 UI Automator。保留截图核对视觉结果。</div></div>
+<h3>传输与隔离</h3><p>电脑端提供 CLI 和可选本机 HTTP 接口，供脚本或接口客户端调用。第一版通过 ADB 启动指定的 instrumentation 测试，传入版本化场景名和结构化参数，一条用例中的多步操作在同一测试进程执行。脚本化批处理优先。需要交互单步时由保持运行的测试会话提供受限本地通道，使用 ADB 转发、单次授权和空闲超时。手机生产包无需监听端口。</p>
+<p>独立 qa applicationId、测试签名、存储目录和 WebDAV 测试前缀。业务命令白名单、参数上限、超时和取消、敏感字段脱敏。测试只能操作本应用和预先登记的系统测试步骤。重置限定本次测试数据，恢复测试拒绝真实备份目标。生产构建不包含测试桥、时钟替换、故障注入、测试权限或任何调试控制入口。CI 检查最终 APK 和合并后的 Manifest。</p>
+<h3>建议的 v1 契约</h3><p>下列为拟定接口。路径属于电脑端适配层，应用内依旧使用类型安全的命令和查询。响应含 requestId、结果码、数据版本及可重试标记。写入携带幂等键，修改另带 expectedRevision。同键不同请求体拒绝。长任务返回 jobId 和事件流，等待状态变化时设明确超时。</p>
+<table><thead><tr><th>能力</th><th>建议入口与观察点</th></tr></thead><tbody>
+<tr><td>会话与时钟</td><td><code>GET /v1/capabilities</code> 返回协议与可运行能力。<code>POST /v1/clock/freeze</code>、<code>advance</code>、<code>reset</code> 控制 QA 时钟。推进触发应用内部调度，不能替代系统真实闹钟测试。</td></tr>
+<tr><td>事件与分组</td><td><code>/v1/events</code> 创建、查询、改动、归档、回收、还原。<code>/v1/tags</code> 管理筛选。<code>/v1/calendar/preview</code> 输入原始日期和重复规则，返回未来发生日、日期调整原因和下次提醒。<code>/v1/milestones</code> 返回第 N 天。</td></tr>
+<tr><td>显示与设置</td><td><code>/v1/settings</code> 修改主题、数字、隐私与计数偏好。<code>/v1/media</code> 只从测试资源库选择。<code>/v1/widgets/preview</code> 按尺寸生成模型，<code>/v1/widgets/instances</code> 查询真实绑定与提交版本。</td></tr>
+<tr><td>提醒与备份</td><td><code>/v1/reminders/plan</code> 和 <code>/v1/deliveries</code> 区分应发与已提交。<code>/v1/backups/policy</code>、<code>run</code>、<code>history</code> 测试策略和保留数。<code>/v1/restore/inspect</code> 与 <code>confirm</code> 分步，不能绕过预检。<code>/v1/jobs/{id}</code> 观察终态。</td></tr>
+<tr><td>UI 驱动</td><td><code>/v1/ui/tree</code> 查询当前路由、可见标识、语义值、可执行动作。<code>/v1/ui/actions</code> 支持 click、input、scrollTo、back、waitFor、assert、capture。路由与测试数据校验成功才执行。二期专注增加会话与统计契约。</td></tr>
+<tr><td>故障</td><td>限 QA 注入超时、配额不足、损坏包、失去授权、上传中断和进程重建。错误码如 INVALID_LUNAR_DATE、REVISION_CONFLICT、AUTH_REQUIRED、BACKUP_CORRUPT、UI_NODE_MISSING。每例结束自动恢复依赖。</td></tr></tbody></table>
+<h3>可交给测试框架实现的场景</h3><pre>{
+  "scenario": "anniversary.dual-counter",
+  "version": 1,
+  "clock": "2026-12-17T14:54:00+08:00",
+  "zone": "Asia/Shanghai",
+  "steps": [
+    {"click": "today.add"},
+    {"click": "template.anniversary"},
+    {"input": {"id": "editor.title", "text": "相识"}},
+    {"pickDate": {"id": "editor.anchor", "solar": "2021-03-01"}},
+    {"click": "editor.save"},
+    {"waitFor": "detail.root", "timeoutMs": 5000},
+    {"assert": {"id": "detail.elapsed", "text": "已过 2117 天"}},
+    {"assert": {"id": "detail.remaining", "text": "还有 74 天"}}
+  ]
+}</pre>
+<p>pickDate 是实际打开日期控件、滚动和确认的组合动作。测试数据以独立日期样本为期望值，不能调用待测引擎自行生成断言。页面使用稳定 testTag，测试根节点开启 testTagsAsResourceId，跨应用使用 By.res 定位。重复列表使用稳定标识，避免坐标与翻译文案依赖。组件内部语义合并时为关键操作提供独立可访问节点。无障碍描述面向真实用户。</p>
+<p>该场景的扩展依次检查数据库只有一条记录、重启后依然存在、桌面固定确认、回到 Launcher 读到相同天数、点击直达相同 ID。用屏幕截图和固定主题基线验证遮挡与裁切。系统弹窗、宿主差异及无法自动完成的权限保留显式人工步骤，被阻塞标记为未覆盖，不能算通过。</p></section>
+<section id="qa"><div class="label">11　/　QUALITY</div><h2>验收看同一条记录能否走完全程</h2>
+<p>首要验收链为离线新建农历生日、确认三次预览、设置提醒、添加桌面、重启、备份、在空白安装中还原、重新绑定组件。每一步同时保留输入日期、显示文字、预期触发时刻、系统状态与测试截图。下面列的是待执行场景。</p>
+<table><thead><tr><th>编号</th><th>操作与通过条件</th></tr></thead><tbody>
+<tr><td>D01–03</td><td>公农历全范围往返无不明差异，普通六月与闰六月互不覆盖，腊月廿九和三十均命中除夕。独立抽查月首、春节、闰月及边界，争议日期列清依据。</td></tr>
+<tr><td>D04–06</td><td>2 月 29 日三种策略、月底截断后恢复锚点、未知出生年。跨年、零点前后、夏令时跨越和时区切换时，卡片、详情、提醒、组件的日期一致。</td></tr>
+<tr><td>E01–03</td><td>四模板各跑创建、编辑、搜索、标签、归档和回收。旋转、进程重建、重复保存和版本冲突无丢失。月历跳过一次不破坏整个系列。</td></tr>
+<tr><td>W01–04</td><td>目标 7 种尺寸 × 明暗两套共 14 组基础预览。真机验证实际可选尺寸、重配、并存、删除、点按、跨日与重启。API 37 超预算时文本仍更新，至少覆盖一种非小米宿主。</td></tr>
+<tr><td>R01–03</td><td>拒绝通知、准点权限撤销、重启后补排和删除后不发。分开记录计划触发时间、系统回调时间和实际显示时间。检查同一触发点没有重复通知。</td></tr>
+<tr><td>B01–04</td><td>本地文件与 WebDAV 分别做导出、空机恢复和摘要比对。X=1、3、7，连续成功 10 次，保留数正确。断网、无 MOVE、401、存储不足、标记写入失败时已上传的快照仍可恢复，其他设备的快照不受影响。</td></tr>
+<tr><td>B05–08</td><td>错误口令、损坏包、新版本包和磁盘不足不得改动现有业务数据。切换前、提交后、重建中三处强杀，重启后只见到完整的一份数据。验证撤回与无凭据泄露。</td></tr>
+<tr><td>U01–04</td><td>玻璃与实色、简体中文长标题、最大字号、键盘遮挡、预测返回、横竖屏和折叠切换。截图基线按设备与渲染档分开，TalkBack 能独立完成编辑与还原预览。</td></tr>
+<tr><td>P01–03</td><td>全新离线安装无需账号。未配置备份时无应用主动网络访问。正式 APK 无 QA 命令、导出测试组件和可替换时钟，备份清单及日志无明文凭据。</td></tr></tbody></table>
+<h3>测试分层和性能预算</h3><ul><li>每次变更运行静态规则、JVM 日期属性测试、应用用例及字段往返测试。合并前补数据结构变更、SAF、模拟 WebDAV、Compose 语义与关键截图。发布前使用真实服务测试目录和独立设备测试安装。</li><li>API 35、36、37 三个系统版本跑相同冒烟场景。Android 15 验收系统栏和权限，16 重点验收大屏与后台限制，17 验收局域网权限、位图预算和窗口调整。至少一台 HyperOS 4 真机测玻璃与桌面，一台非小米设备测降级与宿主差异。</li><li>建议在约定中端基准机上，release 类构建运行 30 次冷启动，1,000 条事件下首屏可交互 P95 ≤ 1.5 秒，本地搜索 P95 ≤ 150 ms。万条事件单独压测。60 Hz 和 120 Hz 分开测滚动，玻璃与实底对照记录超时帧、峰值内存和功耗。预算待首轮基准校正。</li><li>每个业务能力登记契约 ID、页面入口、自动化场景和证据。首版关键路径目标 100% 有对应业务与 UI 测试，实测结果与未覆盖项独立报告。禁用固定 sleep 作为成功判据，等待语义状态、任务终态或系统回调。</li></ul></section>
+<section id="road"><div class="label">12　/　DELIVERY</div><h2>先验证最容易返工的四处边界</h2><table><thead><tr><th>里程碑</th><th>交付与退出条件</th></tr></thead><tbody><tr><td>M0 · 技术验证</td><td>MIUIX 玻璃与实底双模式可编译运行。农历数据来源与许可明确。7 种目标尺寸的小部件验证最小容纳信息。测试驱动通过真实编辑器创建一条事件并读回。</td></tr><tr><td>M1 · 第一条完整路径</td><td>从新建农历生日到首页、详情、通知与单事件桌面。固定时钟跨年、真实设备重启、一次本地导出与空库还原通过。以此确定接口和 schema 基线。</td></tr><tr><td>M2 · 首版功能</td><td>完善其余模板、月历、标签、里程碑、提醒、全部桌面规格、数字样式与原创背景。完成本地目录和 WebDAV 周期、轮换、预检、回退与跨机恢复。</td></tr><tr><td>M3 · 发布前验证</td><td>三代系统、真实桌面和 WebDAV 服务矩阵，故障注入、数据库升级、截图、无障碍与性能。正式构建剔除调试功能，逐项登记证据与已知限制。</td></tr><tr><td>后续候选</td><td>番茄钟、关联目标、打卡统计、分享海报、ICS 导入与导出。联网订阅、悬浮窗和额外锁屏体验另行确认。避免默认扩展联网目的或申请额外权限。</td></tr></tbody></table>
+<h3>需要产品负责人定稿的选项</h3><p>应用名称定为岁予（Suiyu），唯一 applicationId 为 com.suiyu。建议首版优先纪念日主线，默认正数显示已过天数，允许逐条选择第几天。备份建议默认关闭，启用时保留 7 份，WebDAV 加密，首次还原提供整体替换。若希望首发包含专注或支持多设备数据合并，需分别增加统计模型或冲突规则及验收场景。</p>
+<h3>依据与证据边界</h3><p class="muted">资料核对日期为 2026-12-17。以下为上游与平台参考。涉及设备渲染、发行版本构建、服务器差异和农历覆盖的结论仍需工程验证。</p>
+<ul><li><a href="https://github.com/compose-miuix-ui/miuix/tree/v0.9.5-rc06/miuix-glass">MIUIX 玻璃模块源码</a> · <a href="https://github.com/compose-miuix-ui/miuix/releases/tag/v0.9.5-rc06">RC 发行说明</a> · <a href="https://github.com/compose-miuix-ui/miuix/tree/v0.9.4">0.9.4 标签</a> · <a href="https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-glass/0.9.5-rc06/miuix-glass-0.9.5-rc06.pom">构件描述</a></li>
+<li><a href="https://developer.android.com/about/versions/17/behavior-changes-17?hl=zh-tw">Android 17 目标版本变更与组件位图预算</a> · <a href="https://developer.android.com/privacy-and-security/local-network-permission?hl=zh-cn">局域网访问权限</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/appwidgets/advanced">桌面更新策略</a> · <a href="https://developer.android.com/topic/libraries/architecture/workmanager/how-to/recurring-work">WorkManager 周期与约束</a> · <a href="https://developer.android.com/about/versions/14/changes/schedule-exact-alarms">精确闹钟授权</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/testing/interoperability">Compose 与 UI Automator 互操作</a> · <a href="https://developer.android.com/topic/modularization">Android 模块化设计</a> · <a href="https://www.rfc-editor.org/rfc/rfc4918.html">WebDAV RFC 4918</a></li>
+<li><a href="https://www.hko.gov.hk/tc/gts/time/conversion.htm">中国香港天文台公历与农历对照表</a>。日期样本供设计评审，历表授权与工程实现分别验证。</li></ul></section>
+<footer>岁予　/　产品与架构评审稿　·　仅设计　·　<a href="#scope">回到开头</a></footer></main></div></body></html>

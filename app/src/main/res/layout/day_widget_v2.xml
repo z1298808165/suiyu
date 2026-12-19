@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RemoteViews 实际使用的布局；与 day_widget.xml 内容保持一致。独立文件用于在小部件样式变更后以新布局 ID 强制桌面重建已有实例。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/widgetPaper" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:clipToOutline="true" android:scaleType="centerCrop" android:src="@drawable/widget_panel" />
+    <LinearLayout android:id="@+id/widgetBody" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="horizontal" android:gravity="center_vertical" android:padding="12dp">
+        <TextView android:id="@+id/widgetLeft" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:visibility="gone" android:maxLines="2" android:ellipsize="end" android:fontFamily="sans-serif-medium" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/widgetPoster" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:visibility="gone" android:maxLines="2" android:ellipsize="end" android:fontFamily="sans-serif-medium" />
+            <TextView android:id="@+id/widgetTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/widget_hint" android:textSize="18sp" android:textStyle="bold" android:ellipsize="end"
+                android:includeFontPadding="false" android:maxLines="1" android:text="@string/widget_name" />
+            <TextView android:id="@+id/widgetCount" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/widget_text" android:textSize="24sp" android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false" android:maxLines="5" android:ellipsize="end" android:text="@string/widget_action" />
+            <LinearLayout android:id="@+id/widgetRows" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone" />
+            <Chronometer android:id="@+id/widgetTimer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:visibility="gone" android:includeFontPadding="false" android:maxLines="1" android:gravity="center"
+                android:fontFamily="sans-serif-medium" android:countDown="true" />
+            <TextView android:id="@+id/widgetInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/widget_hint" android:textSize="15sp" android:includeFontPadding="false"
+                android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <TextView android:id="@+id/widgetRight" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:visibility="gone" android:maxLines="2" android:ellipsize="end" android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+</FrameLayout>

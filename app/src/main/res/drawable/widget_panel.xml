@@ -1,0 +1,28 @@
+<!-- 小部件底板：26dp 圆角 + 对角渐变 + 右上角强调色柔光，颜色来自 values/widget.xml（岁予默认暖珊瑚粉与奶油白）。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="@color/widget_surface"
+                android:endColor="@color/widget_surface_alt"
+                android:type="linear" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/widget_stroke" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:centerX="0.78"
+                android:centerY="0.16"
+                android:gradientRadius="220dp"
+                android:startColor="@color/widget_bloom"
+                android:endColor="#00FFFFFF"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

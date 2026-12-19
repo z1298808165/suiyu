@@ -1,0 +1,17 @@
+.gradle/
+.idea/
+.kotlin/
+.workbuddy/
+.signing/
+**/build/
+local.properties
+*.iml
+*.jks
+*.keystore
+*.p12
+__pycache__/
+hs_err_pid*.log
+*.hprof
+*.miora
+.DS_Store
+Thumbs.db

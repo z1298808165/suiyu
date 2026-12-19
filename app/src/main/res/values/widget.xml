@@ -1,0 +1,21 @@
+<resources>
+    <color name="widget_text">#FF3D2024</color>
+    <color name="widget_hint">#FF7D5A5D</color>
+    <color name="widget_surface">#FFFFF9F5</color>
+    <color name="widget_surface_alt">#FFFDEDE8</color>
+    <color name="widget_bloom">#40F27F83</color>
+    <color name="widget_stroke">#1FF27F83</color>
+    <string name="widget_name">岁予</string>
+    <string name="widget_edit">编辑小部件</string>
+    <string name="widget_11">日子 · 1×1</string>
+    <string name="widget_12">日子 · 1×2</string>
+    <string name="widget_21">日子 · 2×1</string>
+    <string name="widget_22">日子 · 2×2</string>
+    <string name="widget_41">日子 · 4×1</string>
+    <string name="widget_42">日子 · 4×2</string>
+    <string name="widget_43">日子 · 4×3</string>
+    <string name="widget_action">添加事项</string>
+    <string name="widget_sample_title">相遇的日子</string>
+    <string name="widget_sample_number">100</string>
+    <string name="widget_sample_unit">天</string>
+</resources>

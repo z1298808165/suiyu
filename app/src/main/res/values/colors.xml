@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 岁予品牌色：应用图标、闪屏与默认主题共用 -->
+    <color name="brand_coral">#FFF27F83</color>
+    <color name="brand_cream">#FFFFF9F5</color>
+    <color name="splash_background">@color/brand_coral</color>
+    <!-- 启动窗口底色：浅色为奶油白，深色见 values-night/colors.xml -->
+    <color name="brand_window_background">@color/brand_cream</color>
+</resources>

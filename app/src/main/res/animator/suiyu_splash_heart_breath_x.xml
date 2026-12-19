@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 爱心横向：475ms 后吸气放大到 1.055，再缓缓回落；只呼吸一次，不循环 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:ordering="sequentially">
+    <objectAnimator
+        android:propertyName="scaleX"
+        android:valueFrom="1.0"
+        android:valueTo="1.0"
+        android:valueType="floatType"
+        android:duration="475" />
+    <objectAnimator
+        android:propertyName="scaleX"
+        android:valueFrom="1.0"
+        android:valueTo="1.055"
+        android:valueType="floatType"
+        android:duration="95"
+        android:interpolator="@interpolator/suiyu_splash_breath" />
+    <objectAnimator
+        android:propertyName="scaleX"
+        android:valueFrom="1.055"
+        android:valueTo="1.0"
+        android:valueType="floatType"
+        android:duration="130"
+        android:interpolator="@interpolator/suiyu_splash_breath" />
+</set>

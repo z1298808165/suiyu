@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 岁予品牌标识：日历线条、爱心、环绕时光轨迹与星光，供启动闪屏 AVD 逐笔描绘 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="432dp"
+    android:height="432dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 日历外框：左半、顶栏、右半、底弧 -->
+    <path
+        android:name="cal_left"
+        android:pathData="M39.7,39.2 L37.6,39.5 C34.4,39.9 33.2,41.5 33.3,44.2 L35.5,68.2"
+        android:strokeColor="@color/brand_cream"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:trimPathEnd="0" />
+    <path
+        android:name="cal_mid"
+        android:pathData="M48.9,38.9 L56.9,38.1"
+        android:strokeColor="@color/brand_cream"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:trimPathEnd="0" />
+    <path
+        android:name="cal_right"
+        android:pathData="M65.4,36.9 C68.6,36.2 71.0,36.9 72.4,40.0 C72.95,41.2 73.3,42.9 73.6,44.6 L76.1,58.0"
+        android:strokeColor="@color/brand_cream"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:trimPathEnd="0" />
+    <path
+        android:name="cal_bottom"
+        android:pathData="M35.8,70.4 C35.6,72.9 37.3,75.1 40.2,75.1 L69.6,72.3 C75.2,71.8 78.8,68.8 78.4,63.3 L77.4,58.4"
+        android:strokeColor="@color/brand_cream"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:trimPathEnd="0" />
+
+    <!-- 两个装订环 -->
+    <path
+        android:name="pill_left"
+        android:pathData="M44.35,37.2 L44.35,41.2"
+        android:strokeColor="@color/brand_cream"
+        android:strokeWidth="4.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0" />
+    <path
+        android:name="pill_right"
+        android:pathData="M61.15,35.3 L61.15,39.7"
+        android:strokeColor="@color/brand_cream"
+        android:strokeWidth="4.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0" />
+
+    <!-- 爱心：出现后只做一次轻微呼吸 -->
+    <group
+        android:name="heart"
+        android:pivotX="54.75"
+        android:pivotY="55.5">
+        <path
+            android:name="heart_path"
+            android:pathData="M54.75,61.9 C53.0,60.4 46.4,56.1 46.4,52.4 C46.4,49.5 48.6,48.6 50.6,48.6 C52.6,48.6 54.0,49.6 54.75,51.3 C55.5,49.6 56.9,48.6 58.9,48.6 C60.9,48.6 63.1,49.5 63.1,52.4 C63.1,56.1 56.5,60.4 54.75,61.9 Z"
+            android:strokeColor="@color/brand_cream"
+            android:strokeWidth="2.3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:trimPathEnd="0" />
+    </group>
+
+    <!-- 环绕曲线：先用底色在日历线上留出间隙，再用奶油白轨迹扫过 -->
+    <path
+        android:name="orbit_clear"
+        android:pathData="M30.2,57.6 C28.4,60.2 23.6,62.8 23.5,66.4 C23.3,70.0 29.0,71.4 36.5,71.0 C45.0,70.5 56.0,67.8 66.0,64.8 C74.5,62.2 81.4,58.6 83.6,54.6 C85.8,50.4 82.2,46.8 77.4,45.9"
+        android:strokeColor="@color/splash_background"
+        android:strokeWidth="5.0"
+        android:strokeLineCap="round"
+        android:trimPathEnd="0" />
+    <path
+        android:name="orbit"
+        android:pathData="M30.2,57.6 C28.4,60.2 23.6,62.8 23.5,66.4 C23.3,70.0 29.0,71.4 36.5,71.0 C45.0,70.5 56.0,67.8 66.0,64.8 C74.5,62.2 81.4,58.6 83.6,54.6 C85.8,50.4 82.2,46.8 77.4,45.9"
+        android:strokeColor="@color/brand_cream"
+        android:strokeWidth="2.7"
+        android:strokeLineCap="round"
+        android:trimPathEnd="0" />
+
+    <!-- 右上星光 -->
+    <path
+        android:name="sparkle"
+        android:pathData="M79.7,30.7 C79.9,34.2 80.9,35.2 84.3,35.7 C80.9,36.2 79.9,37.2 79.7,41.3 C79.5,37.2 78.5,36.2 74.9,36.4 C78.5,35.4 79.5,34.2 79.7,30.7 Z"
+        android:fillColor="@color/brand_cream"
+        android:fillAlpha="0" />
+</vector>
