@@ -17,6 +17,11 @@ jobs:
     name: Build and publish
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      # 避免 git init 输出默认分支名提示。
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: init.defaultBranch
+      GIT_CONFIG_VALUE_0: main
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -57,14 +62,14 @@ jobs:
           if [ ! -w "$sdk" ]; then
             sudo chown -R "$(id -u):$(id -g)" "$sdk"
           fi
-          { yes || true; } | "$sdkmanager" --sdk_root="$sdk" --licenses > /dev/null 2>&1 || true
+          { yes 2>/dev/null || true; } | "$sdkmanager" --sdk_root="$sdk" --licenses > /dev/null 2>&1 || true
           installed="$("$sdkmanager" --sdk_root="$sdk" --list_installed 2>/dev/null)"
           for pkg in "platforms;android-37.2" "build-tools;37.0.0" "build-tools;36.0.0"; do
             if printf '%s\n' "$installed" | grep -qF "$pkg"; then
               echo "已安装：$pkg"
             else
               echo "安装：$pkg"
-              { yes || true; } | "$sdkmanager" --sdk_root="$sdk" --install "$pkg"
+              { yes 2>/dev/null || true; } | "$sdkmanager" --sdk_root="$sdk" --install "$pkg"
             fi
           done
 
@@ -87,7 +92,7 @@ jobs:
           SUIYU_KEY_ALIAS: ${{ secrets.SUIYU_KEY_ALIAS }}
           SUIYU_KEY_PASSWORD: ${{ secrets.SUIYU_KEY_PASSWORD }}
         run: |
-          ./gradlew --console=plain --no-daemon \
+          ./gradlew --console=plain --no-configuration-cache \
             spotlessCheck \
             :domain:testDebugUnitTest \
             :storage:testDebugUnitTest \
@@ -105,7 +110,7 @@ jobs:
         run: |
           apk="app/build/outputs/apk/release/app-release.apk"
           test -f "$apk"
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$apk"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk"
           badging="$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging "$apk" | head -n 1)"
           echo "$badging"
           echo "$badging" | grep -q "name='com.suiyu'"

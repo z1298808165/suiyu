@@ -74,6 +74,12 @@ android {
     }
   }
   defaultConfig.manifestPlaceholders["appLabel"] = "岁予"
+  packaging {
+    jniLibs {
+      // 预编译的 .so 已由上游裁剪；跳过 strip，避免缺少 NDK 的构建机输出无法裁剪的警告。
+      keepDebugSymbols += "**/*.so"
+    }
+  }
   testBuildType = "qa"
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_21
