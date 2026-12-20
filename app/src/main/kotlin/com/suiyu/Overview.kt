@@ -13,7 +13,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.*
@@ -91,80 +95,90 @@ private fun SwipeDeleteCard(
   val view = LocalView.current
   val scope = rememberCoroutineScope()
   val density = LocalDensity.current
-  val actionWidth = 88.dp
-  // raw 为手指实际滑出的距离；绘制位移经过阻尼映射，越接近完全展开阻力越大。
+  // raw 为手指实际滑出的距离；卡片跟随手指 1:1 左移，滑满阈值即视为进度条走满。
+  val threshold = with(density) { 92.dp.toPx() }
   val raw = remember { Animatable(0f) }
-  val max = with(density) { actionWidth.toPx() }
-  fun damped(distance: Float): Float {
-    if (distance <= 0f || max <= 0f) return 0f
-    val n = distance / max
-    val eased =
-        if (n <= 1f) n * (1f - .12f * n) else .88f + .12f * (1f - kotlin.math.exp(-(n - 1f) * 3f))
-    return max * eased
-  }
-  val offset by remember { derivedStateOf { -damped(raw.value) } }
-  val progress by remember { derivedStateOf { (-offset / max).coerceIn(0f, 1f) } }
-  // 玻璃卡片是半透明的：未滑动时绝不能把下层删除区叠在卡片背后，否则整张卡会被染色并透出「删除」。
-  val revealed = progress > .002f
+  val deleteRequest by rememberUpdatedState(onDelete)
   val danger = MiuixTheme.colorScheme.error
   Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
-    if (revealed) {
-      Box(
-          Modifier.align(Alignment.CenterEnd)
-              .fillMaxHeight()
-              .width(with(density) { (actionWidth * progress).coerceAtLeast(1.dp) })
-              .background(danger, RoundedCornerShape(topEnd = 20.dp, bottomEnd = 20.dp))
-              .testTag("swipeDelete.$id")
-              .clickable(enabled = true, onClick = onDelete),
-          contentAlignment = Alignment.CenterEnd,
-      ) {
-        Row(
-            Modifier.padding(end = 14.dp).graphicsLayer {
-              alpha = progress
-              translationX = (1f - progress) * 28.dp.toPx()
-            },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-          Symbol(
-              MiuixIcons.Symbol.Delete,
-              contentDescription = "删除",
-              modifier = Modifier.size(AppIconSize),
-              tint = MiuixTheme.colorScheme.onError,
+    // 圆圈进度条：随左滑幅度填充，滑满后弹出确认删除弹窗。
+    Box(
+        Modifier.align(Alignment.CenterEnd)
+            .padding(end = 12.dp)
+            .size(42.dp)
+            .graphicsLayer {
+              val p = (raw.value / threshold).coerceIn(0f, 1f)
+              alpha = (p * 3f).coerceIn(0f, 1f)
+              scaleX = .82f + .18f * p
+              scaleY = .82f + .18f * p
+              translationX = (1f - p) * 12.dp.toPx()
+            }
+            .testTag("swipeDelete.$id"),
+        contentAlignment = Alignment.Center,
+    ) {
+      Canvas(Modifier.matchParentSize()) {
+        val p = (raw.value / threshold).coerceIn(0f, 1f)
+        val stroke = 4.dp.toPx()
+        val arcSize = Size(size.width - stroke, size.height - stroke)
+        val topLeft = Offset(stroke / 2f, stroke / 2f)
+        drawArc(
+            color = danger.copy(alpha = .18f),
+            startAngle = -90f,
+            sweepAngle = 360f,
+            useCenter = false,
+            topLeft = topLeft,
+            size = arcSize,
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+        if (p > 0f) {
+          drawArc(
+              color = danger,
+              startAngle = -90f,
+              sweepAngle = 360f * p,
+              useCenter = false,
+              topLeft = topLeft,
+              size = arcSize,
+              style = Stroke(width = stroke, cap = StrokeCap.Round),
           )
-          Text("删除", style = metaTextStyle().semi(), color = MiuixTheme.colorScheme.onError)
         }
       }
+      Symbol(
+          MiuixIcons.Symbol.Delete,
+          contentDescription = null,
+          modifier = Modifier.size(16.dp),
+          tint = danger.copy(alpha = .8f),
+      )
     }
     Card(
         modifier =
             Modifier.fillMaxWidth()
-                .offset { IntOffset(offset.roundToInt(), 0) }
+                .offset { IntOffset((-raw.value).roundToInt(), 0) }
                 .testTag("event.$id")
                 .pointerInput(id) {
-                  var armed = false
+                  var fired = false
                   detectHorizontalDragGestures(
-                      onDragStart = { armed = false },
+                      onDragStart = { fired = false },
                       onHorizontalDrag = { change, drag ->
                         change.consume()
-                        val next = (raw.value - drag).coerceIn(0f, max * 2.8f)
-                        val before = damped(raw.value)
-                        val after = damped(next)
-                        val opened = after > max * .45f
-                        if (opened != armed && after > max * .3f) {
-                          armed = opened
-                          view.performHapticFeedback(
-                              if (opened) android.view.HapticFeedbackConstants.CLOCK_TICK
-                              else android.view.HapticFeedbackConstants.VIRTUAL_KEY,
-                          )
-                        }
+                        if (fired) return@detectHorizontalDragGestures
+                        val next = (raw.value - drag).coerceIn(0f, threshold)
                         scope.launch { raw.snapTo(next) }
+                        if (next >= threshold) {
+                          fired = true
+                          view.performHapticFeedback(
+                              android.view.HapticFeedbackConstants.CONFIRM,
+                          )
+                          deleteRequest()
+                          scope.launch {
+                            raw.animateTo(0f, spring(dampingRatio = .8f, stiffness = 520f))
+                          }
+                        }
                       },
                       onDragEnd = {
-                        val target = if (damped(raw.value) > max * .45f) max * 2.2f else 0f
-                        scope.launch {
-                          raw.animateTo(target, spring(dampingRatio = .74f, stiffness = 420f))
-                        }
+                        if (!fired)
+                            scope.launch {
+                              raw.animateTo(0f, spring(dampingRatio = .8f, stiffness = 420f))
+                            }
                       },
                       onDragCancel = {
                         scope.launch {
@@ -178,7 +192,10 @@ private fun SwipeDeleteCard(
         colors = CardDefaults.defaultColors(),
         pressFeedbackType = PressFeedbackType.Sink,
         showIndication = true,
-        onClick = feedback { if (revealed) scope.launch { raw.animateTo(0f) } else onOpen() },
+        onClick =
+            feedback {
+              if (raw.value > 1f) scope.launch { raw.animateTo(0f) } else onOpen()
+            },
     ) {
       Box(
           Modifier.fillMaxWidth().heightIn(min = if (compact) 68.dp else 112.dp),

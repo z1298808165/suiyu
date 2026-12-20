@@ -320,6 +320,45 @@ class SuiyuTest {
   }
 
   @Test
+  fun overviewSwipeDeleteProgressOpensConfirm() {
+    check(rule.activity.packageName == "com.suiyu.qa")
+    val item = Event(title = "左滑删除测试" + UUID.randomUUID().toString().take(4), date = "2026-12-20")
+    runBlocking { store.save(item) }
+    waitFor { snapshot -> snapshot.events.any { it.id == item.id } }
+    val card = find("event.${item.id}")
+    try {
+      card.performScrollTo()
+    } catch (_: Throwable) {
+      // 目标事项若已在可视区域内，滚动节点不存在时会抛异常，忽略即可。
+    }
+    card.performTouchInput { swipeLeft() }
+    rule.waitUntil(10000) {
+      rule.onAllNodesWithTag("deleteConfirm").fetchSemanticsNodes().isNotEmpty()
+    }
+    find("cancelDelete").performClick()
+    rule.waitForIdle()
+    Assert.assertTrue(
+        runBlocking { store.snapshot() }
+            .events
+            .any { it.id == item.id && it.state == State.ACTIVE },
+    )
+    val again = find("event.${item.id}")
+    try {
+      again.performScrollTo()
+    } catch (_: Throwable) {
+      // 同上：卡片已在屏幕内时无需滚动。
+    }
+    again.performTouchInput { swipeLeft() }
+    rule.waitUntil(10000) {
+      rule.onAllNodesWithTag("deleteConfirm").fetchSemanticsNodes().isNotEmpty()
+    }
+    find("deleteConfirm").performClick()
+    waitFor { snapshot ->
+      snapshot.events.any { it.id == item.id && it.state == State.TRASH && it.deletedAt != null }
+    }
+  }
+
+  @Test
   fun illustratedCardAndWidgetPicker() {
     val name = "生日派对" + UUID.randomUUID().toString().take(4)
     find("add").performClick()
