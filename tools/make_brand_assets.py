@@ -30,6 +30,12 @@ def solid(alpha, rgb):
     return Image.fromarray(np.rint(out).astype(np.uint8), 'RGBA')
 
 
+def resize_rgba(im, size):
+    """分通道缩放 RGBA，避免透明边缘在非预乘缩放时产生杂色。"""
+    r, g, b, a = im.split()
+    return Image.merge('RGBA', tuple(ch.resize(size, L) for ch in (r, g, b, a)))
+
+
 def glyph_alpha(src):
     """白线在珊瑚粉底上的覆盖度；只取圆角方块内部，去掉外侧白底与粉色阴影。"""
     a = np.asarray(src).astype(np.float32)
@@ -52,18 +58,18 @@ def main():
     docs = ROOT / 'docs/icon'
     docs.mkdir(parents=True, exist_ok=True)
 
-    # 1) 文档母稿：白底 + 圆角珊瑚粉方块 + 奶油白线条（匹配母稿轮廓，背景色统一为 #F27F83）
+    # 1) 文档图标：透明底 + 圆角珊瑚粉方块 + 奶油白线条（匹配母稿轮廓，背景色统一为 #F27F83，四角保持透明）
     S = 4
-    big = Image.new('RGBA', (src.width * S, src.height * S), (255, 255, 255, 255))
+    big = Image.new('RGBA', (src.width * S, src.height * S), (*CORAL, 0))
     tile_layer = Image.new('RGBA', big.size, (0, 0, 0, 0))
     ImageDraw.Draw(tile_layer).rounded_rectangle(
         (38 * S, 41 * S, 1215 * S, 1214 * S), radius=265 * S, fill=(*CORAL, 255))
     big.alpha_composite(tile_layer)
     big.alpha_composite(glyph.resize(big.size, L))
-    master = big.resize((1254, 1254), L).convert('RGB')
-    master1024 = master.resize((1024, 1024), L)
+    master = resize_rgba(big, (1254, 1254))
+    master1024 = resize_rgba(master, (1024, 1024))
     master1024.save(docs / 'suiyu-1024.png', optimize=True)
-    master1024.resize((512, 512), L).save(docs / 'suiyu-512.png', optimize=True)
+    resize_rgba(master1024, (512, 512)).save(docs / 'suiyu-512.png', optimize=True)
 
     # 2) 应用内方形 logo（AppLogo 运行时裁剪 26dp 圆角，因此画布四角也铺满品牌珊瑚粉）
     crop = (38, 38, 1216, 1216)  # 以方块中心裁 1178 正方形

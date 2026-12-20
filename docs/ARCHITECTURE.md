@@ -1,11 +1,11 @@
 # 岁予 · 工程架构
 
-　　面向贡献者的**实际落地**说明。产品目标、交互草案与验收口径见 [architecture.html](architecture.html)
+面向贡献者的**实际落地**说明。产品目标、交互草案与验收口径见 [architecture.html](architecture.html)
 （2026-12-17 设计评审稿，属目标稿）；两者不一致时以本文件与源码为准，差异集中列在最后一节。
 
 ## 模块与依赖
 
-　　单应用、单进程、四个 Gradle 模块，没有依赖注入框架与网络层抽象（`Suiyu` 直接持有 `SuiyuStore`，
+单应用、单进程、四个 Gradle 模块，没有依赖注入框架与网络层抽象（`Suiyu` 直接持有 `SuiyuStore`，
 `SuiyuActivity` 通过 `AndroidViewModel` 持有 `Journal`）。
 
 ```
@@ -77,7 +77,7 @@ SuiyuActivity.onCreate（MainActivity / WidgetConfigureActivity）
 | 外观 | `art`（0–20，21 套内置绘制）、`photo`（SHA-256 或 null）、`solidColor`、`layout`（6 种 `CardLayout`）、`pinned`、`rank` |
 | 状态 | `state`（`ACTIVE` / `ARCHIVED` / `TRASH`）、`deletedAt`、`revision` |
 
-　　`Event.validate()` 约束：起止年份 1901–2100、`interval` 与 `tags` / `notes` 上限、`unknownYear` 只允许生日且年重复、
+`Event.validate()` 约束：起止年份 1901–2100、`interval` 与 `tags` / `notes` 上限、`unknownYear` 只允许生日且年重复、
 `PROGRESS` 只能一次且 `end >= start`、`weekdays` 只能用于周重复、`lunarYearEnd` 只能农历年重复、
 `remindMilestone` 需要 `milestone != null` 且非空 `reminders`、`time` / `zone` / `remindTime` 可解析。
 
@@ -95,7 +95,7 @@ SuiyuActivity.onCreate（MainActivity / WidgetConfigureActivity）
 | `weekOverview(today, active)` | 未来 7 天每日事项数（进度按覆盖区间计入，重复事项同日只计一次）与参与事项数 |
 | `festivalMark()` / `nextFestival(maxDays)` | 当日优先节气，其次农历节日，再次公历节日；`Festivals.kt` 只保留精简后的节日名单（避免通用历法库的纪念日占满日历格子） |
 
-　　节日 / 节假日数据：
+节日 / 节假日数据：
 
 - `:domain` 的 `Festivals.kt` 基于 lunar-java 的节气与节日生成当天标注。
 - `:app` 的 `Holidays.kt` 读取 `app/src/main/assets/holidays/holiday-2024.json … holiday-2027.json`

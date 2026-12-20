@@ -1,10 +1,10 @@
 # 更新日志
 
-　　本文件记录岁予面向用户的主要变化。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
+本文件记录岁予面向用户的主要变化。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
 ## [0.1.0] - 2026-12-20
 
-　　岁予首个公开版本：一个完全本地运行的纪念日应用，同一件事既能看「已经过了多久」，也能看「还有多久」。
+岁予首个公开版本：一个完全本地运行的纪念日应用，同一件事既能看「已经过了多久」，也能看「还有多久」。
 
 ### 新增
 

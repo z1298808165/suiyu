@@ -1,6 +1,6 @@
 # 参与贡献
 
-　　感谢你愿意帮岁予变得更好。本文件只讲「怎么把改动跑起来、怎么提交」；结构、存储格式与实现口径见
+感谢你愿意帮岁予变得更好。本文件只讲「怎么把改动跑起来、怎么提交」；结构、存储格式与实现口径见
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，产品目标与验收思路见
 [docs/architecture.html](docs/architecture.html)。
 
@@ -48,9 +48,9 @@
 - **先讨论**：新增 Gradle 依赖（要同时改 [gradle/libs.versions.toml](gradle/libs.versions.toml) 与 [LICENSE](LICENSE) 的第三方组件清单）、新增权限、修改 `Event` / `Snapshot` / `.suiyu` 归档或 `BackupPreferences` 字段、改变备份文件命名或 WebDAV 规则
 - **不要提**：`local.properties`、`build/` 产物、签名密钥与任何口令、动态版本依赖、来源或授权不明的图片 / 字体 / 节日数据、账号体系或埋点 / 联网统计
 
-　　新增插画时只追加新的 `art` 编号，不要重排已有编号：已保存的记录与桌面实例按编号引用背景。
+新增插画时只追加新的 `art` 编号，不要重排已有编号：已保存的记录与桌面实例按编号引用背景。
 
-　　修改持久化字段时同步补单测并更新 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+修改持久化字段时同步补单测并更新 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 提交前自检清单
 
@@ -63,7 +63,7 @@
 
 ## 发布流程（维护者）
 
-　　发布由 GitHub Actions 自动完成：推送 `vX.Y.Z` 标签会触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)。
+发布由 GitHub Actions 自动完成：推送 `vX.Y.Z` 标签会触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)。
 
 1. 在 `CHANGELOG.md` 顶部新增 `## [X.Y.Z] - YYYY-MM-DD` 章节，用简短的中文列出面向用户的变更。
 2. 确认 `gradle.properties` 的 `suiyu.versionName` 与本次版本一致（本地构建默认版本）。
@@ -77,5 +77,5 @@
 
 ## 协议
 
-　　本项目以 **GPL-3.0-or-later** 发布（见 [LICENSE](LICENSE) 与 [COPYING](COPYING)）。
+本项目以 **GPL-3.0-or-later** 发布（见 [LICENSE](LICENSE) 与 [COPYING](COPYING)）。
 提交 PR 即表示你同意以同一协议授权你的贡献，并确认你有权这样做。

@@ -9,11 +9,11 @@
 
 * * *
 
-　　岁予（Suiyu）是一个完全本地运行的 Android 纪念日应用：同一个日子，同时回答「已经走过多久」与「下一次还有多久」。公历与农历、正数与倒数、重复规则、里程碑、提醒、月历、桌面小部件、专注计时、日期计算、加密备份与 WebDAV 都在应用内完成，不需要账号，也不依赖服务器。
+岁予（Suiyu）是一个完全本地运行的 Android 纪念日应用：同一个日子，同时回答「已经走过多久」与「下一次还有多久」。公历与农历、正数与倒数、重复规则、里程碑、提醒、月历、桌面小部件、专注计时、日期计算、加密备份与 WebDAV 都在应用内完成，不需要账号，也不依赖服务器。
 
-　　界面使用 Kotlin + Jetpack Compose + MIUIX 构建，数据保存在本机 Room 数据库。只有你主动启用 WebDAV 备份时，加密归档才会发送到自己配置的目的地。
+界面使用 Kotlin + Jetpack Compose + MIUIX 构建，数据保存在本机 Room 数据库。只有你主动启用 WebDAV 备份时，加密归档才会发送到自己配置的目的地。
 
-> 　　**记录留在本机。** 应用没有账号、广告、埋点或联网统计，默认离线可用，未配置备份时不主动访问网络。备份口令不会上传、也不会被保存为明文，遗忘后无法找回，请自行妥善保管。
+> **记录留在本机。** 应用没有账号、广告、埋点或联网统计，默认离线可用，未配置备份时不主动访问网络。备份口令不会上传、也不会被保存为明文，遗忘后无法找回，请自行妥善保管。
 
 ## ✨ 功能特性
 
@@ -44,13 +44,13 @@
 | 怎么切换 | 编辑器「计数与重复 → 正数 / 倒数」，或在详情页点主数字临时翻看另一方向 | 同左 |
 | 明天以后 | 每天加 1 | 每天减 1 |
 
-　　自定义「今天是第几天」由「从第 1 天算起」开关控制；设置为第 N 天里程碑后，可以在详情页看到对应公历日期。时间进度模板不使用正数 / 倒数，只显示区间百分比与「第 X 天 · 共 Y 天」。
+自定义「今天是第几天」由「从第 1 天算起」开关控制；设置为第 N 天里程碑后，可以在详情页看到对应公历日期。时间进度模板不使用正数 / 倒数，只显示区间百分比与「第 X 天 · 共 Y 天」。
 
 ## 📥 构建与安装
 
-　　**支持的版本：Android 15 ~ 17**
+**支持的版本：Android 15 ~ 17**
 
-　　**环境要求：已安装 Android SDK，无需 Root、无需 LSPosed。**
+**环境要求：已安装 Android SDK，无需 Root、无需 LSPosed。**
 
 | 项 | 要求 |
 | --- | --- |
@@ -74,7 +74,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 | `benchmark` | `com.suiyu.benchmark` | 性能对比（使用 debug 签名） |
 | `release` | `com.suiyu` | 正式发布；推送 `v*` 标签时由 GitHub Actions 自动签名构建并发布到 Releases |
 
-> 　　安装包可在 [GitHub Releases](https://github.com/z1298808165/suiyu/releases) 下载；所有构建命令、测试入口与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+> 安装包可在 [GitHub Releases](https://github.com/z1298808165/suiyu/releases) 下载；所有构建命令、测试入口与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 🚀 快速上手
 
@@ -93,7 +93,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 设置 → 主题与外观          外观模式 / 动态取色 / 界面缩放 / 模糊与底栏 / 手势
 ```
 
-　　保存后提醒与桌面小部件会自动刷新；桌面小部件还会在跨日边界、时间 / 时区变化、开机、应用更新等系统回调时校正，并每小时巡检一次。
+保存后提醒与桌面小部件会自动刷新；桌面小部件还会在跨日边界、时间 / 时区变化、开机、应用更新等系统回调时校正，并每小时巡检一次。
 
 ## 📖 详细文档
 
@@ -157,7 +157,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ### 备份文件与还原
 
-　　`.suiyu` 归档布局：
+`.suiyu` 归档布局：
 
 ```
 偏移 0..7      魔数 "SUIYU001"（归档格式标识）
@@ -287,19 +287,19 @@ adb shell am instrument -w -e class com.suiyu.SuiyuTest#widgetRendering \
 
 ## 📄 开源协议
 
-　　本项目以 **`GPL-3.0-or-later`**（GNU General Public License v3.0 或更高版本）发布：
+本项目以 **`GPL-3.0-or-later`**（GNU General Public License v3.0 或更高版本）发布：
 
 | 文件 | 内容 |
 | --- | --- |
 | [LICENSE](LICENSE) | 协议声明 + 第三方组件清单（`SPDX-License-Identifier: GPL-3.0-or-later`） |
 | [COPYING](COPYING) | GPL-3.0 正文，逐字未改 |
 
-　　你可以自由使用、复制、研究、修改与分发本项目；**分发修改版或二进制构建时必须按 `GPL-3.0-or-later` 提供对应源码并保留同等协议义务**。第三方组件仍各自遵循其上游协议，详见 [LICENSE](LICENSE)。
+你可以自由使用、复制、研究、修改与分发本项目；**分发修改版或二进制构建时必须按 `GPL-3.0-or-later` 提供对应源码并保留同等协议义务**。第三方组件仍各自遵循其上游协议，详见 [LICENSE](LICENSE)。
 
-> 　　**无专有组件**：本仓库不包含闭源或专有二进制依赖，打包出的 APK 整体落在 GPL-3.0-or-later 范围内。应用内「关于 → 开源许可」展示的三份第三方许可原文（`app/src/main/assets/miuix-license.txt`、`lunar-license.txt`、`holiday-license.txt`）随包分发。
+> **无专有组件**：本仓库不包含闭源或专有二进制依赖，打包出的 APK 整体落在 GPL-3.0-or-later 范围内。应用内「关于 → 开源许可」展示的三份第三方许可原文（`app/src/main/assets/miuix-license.txt`、`lunar-license.txt`、`holiday-license.txt`）随包分发。
 
-> 　　**上游归属**：公农历换算依赖 [lunar-java](https://github.com/6tail/lunar-java)（MIT），节假日数据来自 [holiday-cn](https://github.com/NateScarlet/holiday-cn)（MIT），界面组件依赖 [Miuix](https://github.com/compose-miuix-ui/miuix)（Apache-2.0）。这些组件的版权与协议声明保留在 [LICENSE](LICENSE) 与 `app/src/main/assets/` 中。
+> **上游归属**：公农历换算依赖 [lunar-java](https://github.com/6tail/lunar-java)（MIT），节假日数据来自 [holiday-cn](https://github.com/NateScarlet/holiday-cn)（MIT），界面组件依赖 [Miuix](https://github.com/compose-miuix-ui/miuix)（Apache-2.0）。这些组件的版权与协议声明保留在 [LICENSE](LICENSE) 与 `app/src/main/assets/` 中。
 
-　　项目名称「岁予」、应用图标与维护者身份不随本协议授予商标权；公开 fork 与二次分发请明确标注「修改版 / 非官方」。
+项目名称「岁予」、应用图标与维护者身份不随本协议授予商标权；公开 fork 与二次分发请明确标注「修改版 / 非官方」。
 
-　　应用不含联网追踪；除你主动启用的 WebDAV 备份外，不向任何服务器发送数据。
+应用不含联网追踪；除你主动启用的 WebDAV 备份外，不向任何服务器发送数据。
