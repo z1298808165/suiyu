@@ -187,7 +187,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ### 技术栈
 
-- Kotlin 2.5.0 / AGP 9.5.3 / Gradle 9.9.1（wrapper 固定），`compileSdk 37`（minor 2）、`minSdk 35`、`targetSdk 37`，`versionName 0.1.0`（`versionCode` 按语义化版本自动换算，`0.1.0` 对应 `100`）
+- Kotlin 2.5.0 / AGP 9.5.3 / Gradle 9.9.1（wrapper 固定），`compileSdk 37`（minor 2）、`minSdk 35`、`targetSdk 37`，`versionName 0.2.0`（`versionCode` 按语义化版本自动换算，`0.2.0` 对应 `200`）
 - 版本目录 [`gradle/libs.versions.toml`](gradle/libs.versions.toml) 统一管理依赖与 SDK 版本
 - UI：Jetpack Compose 1.13.0 + MIUIX 0.9.5-rc06（`miuix-ui-android`、`miuix-icons-symbol-android`、`miuix-preference-android`、`miuix-glass-android`、`miuix-blur-android`、`miuix-nav-android`）
 - 日期与农历：`cn.6tail:lunar` 1.7.9（公农历映射、节气与节日）+ `java.time`

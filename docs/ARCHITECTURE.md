@@ -23,7 +23,7 @@
 
 - 版本与 SDK 版本统一在 [`gradle/libs.versions.toml`](../gradle/libs.versions.toml)：Kotlin 2.5.0、AGP 9.5.3、
   Gradle 9.9.1、`compileSdk 37`（minor 2）、`minSdk 35`、`targetSdk 37`；应用版本来自
-  `gradle.properties` 的 `suiyu.versionName`（默认 `0.1.0`），`versionCode` 按 `主 * 10000 + 次 * 100 + 修订`
+  `gradle.properties` 的 `suiyu.versionName`（默认 `0.2.0`），`versionCode` 按 `主 * 10000 + 次 * 100 + 修订`
   自动换算，发布 workflow 会用标签 `vX.Y.Z` 覆盖这两个值。
 - `:app` 构建类型：`debug`（`.debug` 后缀）、`qa`（`.qa`，`testBuildType`，跑单元 / 仪器测试）、
   `benchmark`（`.benchmark`，debug 签名）、`release`（正式发布；设置 `SUIYU_KEYSTORE_PATH` 等环境变量时用
